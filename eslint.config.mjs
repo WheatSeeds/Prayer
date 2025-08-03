@@ -31,7 +31,6 @@ export default tseslint.config(
       },
     },
     plugins: {
-      "@typescript-eslint": tsPlugin,
       react,
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
@@ -81,5 +80,5 @@ export default tseslint.config(
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": ["error"],
     },
-  }
+  },
 );
