@@ -7,13 +7,14 @@ import { useSignUpForm } from "../model/use-sign-up-form.ts";
 import { useSignUpSubmit } from "../model/use-sign-up-submit.ts";
 
 const SignUpForm = () => {
-  const { control, handleSubmit, setError } = useSignUpForm();
+  const { control, handleSubmit, setError, formState } = useSignUpForm();
   const onSubmit = useSignUpSubmit(setError);
   return (
     <AuthForm
       title={"Registration"}
       buttonText={"Register"}
       onSubmit={handleSubmit(onSubmit)}
+      isValid={formState.isValid}
     >
       <InputDefaultField
         label={"Name"}

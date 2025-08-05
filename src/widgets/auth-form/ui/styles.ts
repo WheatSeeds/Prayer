@@ -3,29 +3,31 @@ import { StyleSheet } from "react-native";
 import { COLORS } from "../../../shared/assets/styles/colors.ts";
 
 export const styles = StyleSheet.create({
-  root: {
+  container: {
     flex: 1,
-    alignItems: "center",
+    justifyContent: "flex-end",
+  },
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: "flex-end",
+    paddingBottom: 20,
+  },
+  root: {
+    width: "100%",
+    padding: 24,
     backgroundColor: COLORS.GRAYSCALE_100,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    gap: 24,
-    position: "absolute",
-    bottom: 76,
-    padding: 24,
+    paddingBottom: 74,
   },
   title: {
     alignSelf: "flex-start",
-    marginTop: 24,
+    marginBottom: 24,
   },
   buttons: {
     marginTop: 14,
     flexDirection: "column",
     alignItems: "center",
-    justifyContent: "center",
     gap: 12,
-  },
-  textBottom: {
-    color: COLORS.GRAYSCALE_800,
   },
 });

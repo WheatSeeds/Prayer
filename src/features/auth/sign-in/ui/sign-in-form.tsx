@@ -7,13 +7,14 @@ import { useSignInForm } from "../model/use-sign-in-form";
 import { useSignInSubmit } from "../model/use-sign-in-submit";
 
 const SignInForm = () => {
-  const { control, handleSubmit, setError } = useSignInForm();
+  const { control, handleSubmit, setError, formState } = useSignInForm();
   const onSubmit = useSignInSubmit(setError);
   return (
     <AuthForm
       title={"Log in"}
       buttonText={"Confirm"}
       onSubmit={handleSubmit(onSubmit)}
+      isValid={formState.isValid}
     >
       <InputDefaultField
         label="E-mail"
