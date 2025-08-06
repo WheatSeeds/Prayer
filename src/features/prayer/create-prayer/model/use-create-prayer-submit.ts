@@ -9,15 +9,15 @@ type PrayerData = {
 
 export const useCreatePrayerSubmit = (
   setError: UseFormSetError<PrayerData>,
-  refresh: () => void,
-  columnId: number,
+  id: number,
 ) => {
   const [createPrayer] = useCreatePrayerInColumnMutation();
 
-  return async (data: PrayerData) => {
-    console.log(data);
-    const response = await createPrayer({ columnId, data });
-    console.log(response);
-    refresh();
+  return async (data: { title: string }) => {
+    const fullData: PrayerData = {
+      ...data,
+      description: "",
+    };
+    await createPrayer({ columnId: id, data: fullData });
   };
 };

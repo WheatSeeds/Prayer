@@ -13,6 +13,7 @@ export const useSignInSubmit = (setError: UseFormSetError<AuthData>) => {
   const dispatch = useDispatch<AppDispatch>();
 
   return async (data: AuthData) => {
-    await dispatch(signIn(data));
+    const response = await dispatch(signIn(data));
+    console.log(response);
   };
 };

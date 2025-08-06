@@ -9,12 +9,10 @@ type ColumnData = {
 
 export const useCreateColumnSubmit = (
   setError: UseFormSetError<ColumnData>,
-  refresh: () => void,
 ) => {
   const [createColumn] = useCreateColumnMutation();
 
   return async (data: ColumnData) => {
     await createColumn(data);
-    refresh();
   };
 };

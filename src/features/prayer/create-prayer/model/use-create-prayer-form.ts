@@ -9,7 +9,6 @@ export const useCreatePrayerForm = () => {
     mode: "onSubmit",
     defaultValues: {
       title: "",
-      description: "",
     },
   });
 };
