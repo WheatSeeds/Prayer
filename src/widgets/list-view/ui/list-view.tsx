@@ -15,17 +15,23 @@ export function ListView<T>({
   style,
   itemSpacing = 24,
 }: ListViewProps<T>) {
+  const isEmpty = !data || data.length === 0;
   return (
-    <View>
-      <FlatList
-        showsVerticalScrollIndicator={false}
-        data={data}
-        keyExtractor={keyExtractor}
-        renderItem={renderItem}
-        ListEmptyComponent={emptyComponent}
-        ItemSeparatorComponent={() => <View style={{ height: itemSpacing }} />}
-        contentContainerStyle={[{ flexGrow: 1, height: "100%" }, style]}
-      />
-    </View>
+    <FlatList
+      showsVerticalScrollIndicator={false}
+      data={data}
+      keyExtractor={keyExtractor}
+      renderItem={renderItem}
+      ListEmptyComponent={emptyComponent}
+      ItemSeparatorComponent={() => <View style={{ height: itemSpacing }} />}
+      contentContainerStyle={[
+        {
+          flexGrow: 1,
+          alignItems: !isEmpty ? "center" : undefined,
+          paddingVertical: !isEmpty ? 24 : 0,
+        },
+        style,
+      ]}
+    />
   );
 }
