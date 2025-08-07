@@ -1,24 +1,32 @@
 import React from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-import { COLORS } from "../../../shared/assets/styles/colors.ts";
-import { TYPOGRAPHY } from "../../../shared/assets/styles/typography.ts";
+import { COLORS } from "../../../../shared/assets/styles/colors.ts";
+import { TYPOGRAPHY } from "../../../../shared/assets/styles/typography.ts";
+import { getIndicatorColor } from "../../../../shared/utils/get-indicator-color.ts";
+import { useGetPrayerByIdQuery } from "../../api/api.ts";
 import { styles } from "./styles.ts";
 
 type PrayerCardProps = {
-  title: string;
-  completesCount: number;
-  subscribersCount: number;
+  prayerId: number;
+  onPress?: () => void;
 };
 
-const PrayerCard = ({
-  title,
-  completesCount,
-  subscribersCount,
-}: PrayerCardProps) => {
+const PrayerCard = ({ prayerId, onPress }: PrayerCardProps) => {
+  const { data: prayer } = useGetPrayerByIdQuery(prayerId);
+  if (!prayer) return null;
   return (
-    <View style={styles.container}>
-      <View style={styles.indicator} />
+    <Pressable onPress={onPress} style={styles.container}>
+      <View
+        style={[
+          styles.indicator,
+          {
+            backgroundColor: getIndicatorColor(
+              prayer?.lastPrayerEvent?.createdAt,
+            ),
+          },
+        ]}
+      />
       <View style={styles.content}>
         <Text
           style={[
@@ -26,7 +34,7 @@ const PrayerCard = ({
             TYPOGRAPHY.Headline2_Medium_18pt,
           ]}
         >
-          {title}
+          {prayer.title}
         </Text>
         <View style={styles.counters}>
           <Text
@@ -42,7 +50,7 @@ const PrayerCard = ({
                 TYPOGRAPHY.Body3_Bold_14pt,
               ]}
             >
-              {subscribersCount > 99 ? "99+" : subscribersCount}
+              {prayer.subscribersCount > 99 ? "99+" : prayer.subscribersCount}
             </Text>
           </Text>
           <Text
@@ -58,12 +66,12 @@ const PrayerCard = ({
                 TYPOGRAPHY.Body3_Bold_14pt,
               ]}
             >
-              {completesCount > 999 ? "999+" : completesCount}
+              {prayer.completesCount > 999 ? "999+" : prayer.completesCount}
             </Text>
           </Text>
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 };
 
