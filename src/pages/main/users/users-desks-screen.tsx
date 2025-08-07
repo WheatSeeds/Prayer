@@ -1,7 +1,7 @@
 import React from "react";
 
-import { useGetDesksQuery } from "../../../features/desk/api/api.ts";
-import { DeskList } from "../../../features/desk/desk-list/desk-list.tsx";
+import { useGetDesksQuery } from "../../../entities/desk/api/api.ts";
+import { DeskList } from "../../../entities/desk/desk-list/desk-list.tsx";
 import { useUsersNavigation } from "../../../shared/hooks/navigation/use-users-navigation.ts";
 import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
 

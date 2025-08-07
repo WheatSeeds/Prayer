@@ -1,7 +1,7 @@
 import { createStackNavigator } from "@react-navigation/stack";
 import React from "react";
 
-import { Tabbar } from "../../../../widgets/tabbar/ui/tabbar.tsx";
+import { Tabbar } from "../../../ui/tabbar/ui/tabbar.tsx";
 const Stack = createStackNavigator();
 const MainStack = () => {
   return (

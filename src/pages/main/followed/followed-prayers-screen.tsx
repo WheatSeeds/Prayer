@@ -1,14 +1,15 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
 
-import { useGetSubscribedPrayersQuery } from "../../../features/prayer/api/api.ts";
-import { PrayerList } from "../../../features/prayer/prayer-list/prayer-list.tsx";
-import { Prayer } from "../../../features/prayer/types/types.ts";
+import { useGetSubscribedPrayersQuery } from "../../../entities/prayer/api/api.ts";
+import { PrayerList } from "../../../entities/prayer/prayer-list/prayer-list.tsx";
+import { Prayer } from "../../../entities/prayer/types/types.ts";
 import { useFollowedNavigation } from "../../../shared/hooks/navigation/use-followed-navigation.ts";
 import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
 
 export const FollowedPrayersScreen = () => {
-  const { data } = useGetSubscribedPrayersQuery();
+  const { data, refetch } = useGetSubscribedPrayersQuery();
+  console.log(data);
   const prayers: Prayer[] = Array.isArray(data) ? data : [];
   const navigation = useFollowedNavigation();
 
@@ -26,6 +27,7 @@ export const FollowedPrayersScreen = () => {
             icon={"search"}
           />
         }
+        refetch={refetch}
       />
     </View>
   );

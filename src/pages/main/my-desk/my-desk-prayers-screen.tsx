@@ -2,9 +2,10 @@ import { RouteProp } from "@react-navigation/native";
 import React from "react";
 import { StyleSheet, View } from "react-native";
 
-import { useGetPrayersByColumnIdQuery } from "../../../features/column/api/api.ts";
+import { useGetPrayersByColumnIdQuery } from "../../../entities/column/api/api.ts";
+import { useDeletePrayerMutation } from "../../../entities/prayer/api/api.ts";
+import { PrayerList } from "../../../entities/prayer/prayer-list/prayer-list.tsx";
 import { CreatePrayerForm } from "../../../features/prayer/create-prayer/ui/create-prayer-form.tsx";
-import { PrayerList } from "../../../features/prayer/prayer-list/prayer-list.tsx";
 import { useMyDeskNavigation } from "../../../shared/hooks/navigation/use-my-desk-navigation.ts";
 import { MyDeskStackParamList } from "../../../shared/lib/routing/main-stack/types/types.ts";
 import { CreateButton } from "../../../widgets/create-button/ui/create-button.tsx";
@@ -22,6 +23,7 @@ const MyDeskPrayersScreen = ({ route }: Props) => {
   const { columnId } = route.params;
   const { data, refetch } = useGetPrayersByColumnIdQuery(columnId);
   const navigation = useMyDeskNavigation();
+  const [deletePrayer] = useDeletePrayerMutation();
 
   if (!data) {
     return null;
@@ -41,6 +43,11 @@ const MyDeskPrayersScreen = ({ route }: Props) => {
             icon={"search"}
           />
         }
+        isSwipeable={true}
+        onSwipe={(id) => {
+          deletePrayer(id);
+          refetch();
+        }}
       />
       <CreateButton refresh={refetch} id={columnId}>
         {(toggle, refresh, id) => (

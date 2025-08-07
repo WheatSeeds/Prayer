@@ -11,13 +11,15 @@ export const IconButton = ({
   isLoading = false,
   isDisable = false,
   onPress,
+  style,
   ...props
 }: IconButtonProps) => {
   return (
     <Pressable
-      style={({ pressed }) =>
-        getIconButtonStyles(variant, form, pressed, isLoading, isDisable)
-      }
+      style={({ pressed }) => [
+        getIconButtonStyles(variant, form, pressed, isLoading, isDisable),
+        style,
+      ]}
       disabled={isDisable}
       onPress={onPress}
       {...props}

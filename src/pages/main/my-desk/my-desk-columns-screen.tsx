@@ -1,12 +1,14 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-import { ColumnList } from "../../../features/column/column-list/column-list.tsx";
-import { CreateColumnForm } from "../../../features/column/create-desk/ui/create-desk-form.tsx";
+import { useDeleteColumnMutation } from "../../../entities/column/api/api.ts";
+import { ColumnList } from "../../../entities/column/column-list/column-list.tsx";
 import {
   useGetColumnsByDeskIdQuery,
   useGetMyDeskQuery,
-} from "../../../features/desk/api/api.ts";
+} from "../../../entities/desk/api/api.ts";
+import { CreateColumnForm } from "../../../features/column/create-column/ui/create-column-form.tsx";
+import { COLORS } from "../../../shared/assets/styles/colors.ts";
 import { useMyDeskNavigation } from "../../../shared/hooks/navigation/use-my-desk-navigation.ts";
 import { CreateButton } from "../../../widgets/create-button/ui/create-button.tsx";
 import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
@@ -18,6 +20,7 @@ const MyDeskScreen = () => {
     deskId: deskId!,
     limit: 10,
   });
+  const [deleteColumn] = useDeleteColumnMutation();
 
   if (!deskId || !columns) {
     return <Text>Temp no skelet</Text>;
@@ -29,6 +32,7 @@ const MyDeskScreen = () => {
         onPress={(id) =>
           navigation.navigate("MyDeskPrayersScreen", { columnId: id })
         }
+        isLoading={true}
         emptyComponent={
           <EmptyContent
             text={"You haven't created any column."}
@@ -36,6 +40,11 @@ const MyDeskScreen = () => {
             icon={"search"}
           />
         }
+        isSwipeable={true}
+        onSwipe={(id) => {
+          deleteColumn(id);
+          refetch();
+        }}
       />
       <CreateButton refresh={refetch}>
         {(toggle, refresh) => (
@@ -50,6 +59,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     position: "relative",
+    backgroundColor: COLORS.GRAYSCALE_100,
   },
   flatListContent: {
     flexGrow: 1,

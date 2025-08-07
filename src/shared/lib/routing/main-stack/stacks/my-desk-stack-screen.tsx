@@ -3,7 +3,7 @@ import { createStackNavigator } from "@react-navigation/stack";
 import MyDeskColumnsScreen from "../../../../../pages/main/my-desk/my-desk-columns-screen.tsx";
 import { MyDeskPrayerDetailsScreen } from "../../../../../pages/main/my-desk/my-desk-prayer-details-screen.tsx";
 import MyDeskPrayersScreen from "../../../../../pages/main/my-desk/my-desk-prayers-screen.tsx";
-import { LogoutButton } from "../../../../../widgets/log-out/logout-button.tsx";
+import { LogoutButton } from "../../../../../widgets/log-out/ui/logout-button.tsx";
 import { mainHeaderStyles } from "../../../../utils/header-styles.ts";
 import { MyDeskStackParamList } from "../types/types.ts";
 

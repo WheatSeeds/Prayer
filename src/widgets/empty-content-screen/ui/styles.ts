@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     position: "relative",
     paddingTop: 124,
-    borderWidth: 1,
     height: "100%",
   },
   emptyContent: {

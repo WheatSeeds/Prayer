@@ -2,8 +2,8 @@ import { RouteProp } from "@react-navigation/native";
 import React from "react";
 import { StyleSheet, View } from "react-native";
 
-import { useGetPrayersByColumnIdQuery } from "../../../features/column/api/api.ts";
-import { PrayerList } from "../../../features/prayer/prayer-list/prayer-list.tsx";
+import { useGetPrayersByColumnIdQuery } from "../../../entities/column/api/api.ts";
+import { PrayerList } from "../../../entities/prayer/prayer-list/prayer-list.tsx";
 import { useUsersNavigation } from "../../../shared/hooks/navigation/use-users-navigation.ts";
 import { UsersStackParamList } from "../../../shared/lib/routing/main-stack/types/types.ts";
 import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";

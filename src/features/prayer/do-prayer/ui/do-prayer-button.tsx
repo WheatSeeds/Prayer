@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 
+import { useDoPrayerMutation } from "../../../../entities/prayer/api/api.ts";
 import { UIModal } from "../../../../shared/ui/modal/ui/modal.tsx";
 import { canDoPrayer } from "../../../../shared/utils/can-do-prayer.ts";
-import { useDoPrayerMutation } from "../../api/api.ts";
 import PrayerError from "../prayer-error.tsx";
 import DoPrayerActionButton from "./do-prayer-action-button.tsx";
 

@@ -1,8 +1,8 @@
 import { RouteProp } from "@react-navigation/native";
 import React from "react";
 
-import { ColumnList } from "../../../features/column/column-list/column-list.tsx";
-import { useGetColumnsByDeskIdQuery } from "../../../features/desk/api/api.ts";
+import { ColumnList } from "../../../entities/column/column-list/column-list.tsx";
+import { useGetColumnsByDeskIdQuery } from "../../../entities/desk/api/api.ts";
 import { useUsersNavigation } from "../../../shared/hooks/navigation/use-users-navigation.ts";
 import { UsersStackParamList } from "../../../shared/lib/routing/main-stack/types/types.ts";
 import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";

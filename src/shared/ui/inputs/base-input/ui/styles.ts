@@ -4,8 +4,7 @@ import { COLORS } from "../../../../assets/styles/colors.ts";
 
 export const styles = StyleSheet.create({
   root: {
-    width: 327,
-    height: 98,
+    width: 343,
   },
   label: {
     color: COLORS.GRAYSCALE_700,
@@ -14,9 +13,17 @@ export const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: "row",
     alignItems: "center",
-    borderBottomWidth: 1,
     backgroundColor: "#fff",
+  },
+  border: {
+    borderBottomWidth: 1,
     height: 46,
+    width: 343,
+  },
+  clear: {
+    borderBottomWidth: 0,
+    height: 56,
+    borderRadius: 16,
   },
   input: {
     flex: 1,

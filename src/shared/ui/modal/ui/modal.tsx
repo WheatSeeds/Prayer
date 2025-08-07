@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.GRAYSCALE_100,
     borderRadius: 28,
     justifyContent: "center",
-    paddingLeft: 24,
+    paddingHorizontal: 24,
     gap: 20,
   },
 });
