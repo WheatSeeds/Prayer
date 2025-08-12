@@ -6,6 +6,8 @@ import { TYPOGRAPHY } from "../../../../shared/assets/styles/typography.ts";
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: COLORS.GRAYSCALE_200,
+    alignItems: "center",
   },
   contentContainer: {
     paddingHorizontal: 16,

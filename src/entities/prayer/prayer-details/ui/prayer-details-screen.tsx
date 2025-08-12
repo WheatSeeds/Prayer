@@ -36,10 +36,12 @@ const PrayerDetailsScreen = ({ prayerId }: Props) => {
             <PrayerActions
               prayerId={prayerId}
               refetch={refetchPrayer}
-              lastPrayerTime={prayerData.lastPrayerEvent}
+              lastPrayerTime={
+                prayerData.lastPrayerEvent?.createdAt ??
+                new Date().toISOString()
+              }
             />
             <Text style={styles.sectionTitle}>Comments</Text>
-            <CreateCommentForm prayerId={prayerId} refetch={refetchComments} />
           </>
         }
         ListEmptyComponent={
@@ -47,6 +49,7 @@ const PrayerDetailsScreen = ({ prayerId }: Props) => {
         }
         contentContainerStyle={styles.contentContainer}
       />
+      <CreateCommentForm prayerId={prayerId} refetch={refetchComments} />
     </SafeAreaView>
   );
 };

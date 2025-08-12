@@ -18,14 +18,18 @@ export const styles = StyleSheet.create({
     backgroundColor: COLORS.GRAYSCALE_100,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    paddingBottom: 74,
+    paddingBottom: 42,
+    justifyContent: "flex-end",
+  },
+  fields: {
+    gap: 28,
+    paddingBottom: 42,
   },
   title: {
     alignSelf: "flex-start",
     marginBottom: 24,
   },
   buttons: {
-    marginTop: 14,
     flexDirection: "column",
     alignItems: "center",
     gap: 12,

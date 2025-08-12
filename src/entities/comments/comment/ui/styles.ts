@@ -6,7 +6,7 @@ import { TYPOGRAPHY } from "../../../../shared/assets/styles/typography.ts";
 export const styles = StyleSheet.create({
   root: {
     padding: 16,
-    backgroundColor: COLORS.GRAYSCALE_100,
+    backgroundColor: COLORS.GRAYSCALE_200,
     width: 343,
   },
   header: {

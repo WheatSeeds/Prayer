@@ -1,15 +1,17 @@
 import { StyleSheet } from "react-native";
 
 import { COLORS } from "../../../../shared/assets/styles/colors.ts";
+import { TYPOGRAPHY } from "../../../../shared/assets/styles/typography.ts";
 
 export const styles = StyleSheet.create({
-  content: {
-    gap: 2,
-    marginRight: 20,
-  },
-  counters: {
+  container: {
     flexDirection: "row",
-    gap: 12,
+    justifyContent: "flex-start",
+    alignItems: "center",
+    width: 343,
+    height: 95,
+    backgroundColor: COLORS.GRAYSCALE_100,
+    borderRadius: 24,
   },
   indicator: {
     width: 24,
@@ -19,13 +21,24 @@ export const styles = StyleSheet.create({
     marginRight: 12,
     marginLeft: 24,
   },
-  container: {
+  content: {
+    gap: 2,
+    marginRight: 20,
+  },
+  counters: {
     flexDirection: "row",
-    justifyContent: "flex-start",
-    alignItems: "center",
-    width: 343,
-    height: 95,
-    backgroundColor: COLORS.GRAYSCALE_100,
-    borderRadius: 24,
+    gap: 12,
+  },
+  title: {
+    color: COLORS.GRAYSCALE_800,
+    ...TYPOGRAPHY.Headline2_Medium_18pt,
+  },
+  counterLabel: {
+    color: COLORS.GRAYSCALE_700,
+    ...TYPOGRAPHY.Body4_Regular_14pt,
+  },
+  counterValue: {
+    color: COLORS.GRAYSCALE_800,
+    ...TYPOGRAPHY.Body3_Bold_14pt,
   },
 });

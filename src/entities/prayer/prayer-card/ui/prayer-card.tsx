@@ -1,8 +1,6 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { COLORS } from "../../../../shared/assets/styles/colors.ts";
-import { TYPOGRAPHY } from "../../../../shared/assets/styles/typography.ts";
 import { getIndicatorColor } from "../../../../shared/utils/get-indicator-color.ts";
 import { useGetPrayerByIdQuery } from "../../api/api.ts";
 import { styles } from "./styles.ts";
@@ -15,6 +13,7 @@ type PrayerCardProps = {
 const PrayerCard = ({ prayerId, onPress }: PrayerCardProps) => {
   const { data: prayer } = useGetPrayerByIdQuery(prayerId);
   if (!prayer) return null;
+
   return (
     <Pressable onPress={onPress} style={styles.container}>
       <View
@@ -28,44 +27,19 @@ const PrayerCard = ({ prayerId, onPress }: PrayerCardProps) => {
         ]}
       />
       <View style={styles.content}>
-        <Text
-          style={[
-            { color: COLORS.GRAYSCALE_800 },
-            TYPOGRAPHY.Headline2_Medium_18pt,
-          ]}
-        >
-          {prayer.title}
-        </Text>
+        <Text style={styles.title}>{prayer.title}</Text>
+
         <View style={styles.counters}>
-          <Text
-            style={[
-              { color: COLORS.GRAYSCALE_700 },
-              TYPOGRAPHY.Body4_Regular_14pt,
-            ]}
-          >
+          <Text style={styles.counterLabel}>
             Members{" "}
-            <Text
-              style={[
-                { color: COLORS.GRAYSCALE_800 },
-                TYPOGRAPHY.Body3_Bold_14pt,
-              ]}
-            >
+            <Text style={styles.counterValue}>
               {prayer.subscribersCount > 99 ? "99+" : prayer.subscribersCount}
             </Text>
           </Text>
-          <Text
-            style={[
-              { color: COLORS.GRAYSCALE_700 },
-              TYPOGRAPHY.Body4_Regular_14pt,
-            ]}
-          >
+
+          <Text style={styles.counterLabel}>
             Complete{" "}
-            <Text
-              style={[
-                { color: COLORS.GRAYSCALE_800 },
-                TYPOGRAPHY.Body3_Bold_14pt,
-              ]}
-            >
+            <Text style={styles.counterValue}>
               {prayer.completesCount > 999 ? "999+" : prayer.completesCount}
             </Text>
           </Text>
