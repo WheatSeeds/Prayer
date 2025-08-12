@@ -12,6 +12,10 @@ export type FollowedStackParamList = {
 export type UsersStackParamList = {
   UsersDeskScreen: undefined;
   UsersColumnsScreen: { deskId: number };
-  UsersPrayersScreen: { columnId: number };
-  UsersPrayerDetailsScreen: { prayerId: number };
+  UsersPrayersScreen: { columnId: number; headerTitle: string };
+  UsersPrayerDetailsScreen: { prayerId: number; headerTitle: string };
+};
+
+export type RegistrationStackParamList = {
+  GetStartedScreen: undefined;
 };
