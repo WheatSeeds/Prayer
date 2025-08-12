@@ -1,6 +1,6 @@
-import * as React from 'react';
-import { Svg, Path, G, Rect, Defs, ClipPath, LinearGradient, Stop } from 'react-native-svg';
-import type { SvgProps } from 'react-native-svg';
+import * as React from "react";
+import type { SvgProps } from "react-native-svg";
+import { ClipPath, Defs, G, Path, Rect, Svg } from "react-native-svg";
 const SvgTrash = (props: SvgProps) => (
   <Svg width={20} height={20} fill="none" {...props}>
     <G clipPath="url(#clip0_1_348)">
