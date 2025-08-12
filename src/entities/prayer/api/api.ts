@@ -14,7 +14,7 @@ export const prayersApi = createApi({
     },
   }),
   endpoints: (builder) => ({
-    getSubscribedPrayers: builder.query<Prayer, void>({
+    getSubscribedPrayers: builder.query<Prayer[], void>({
       query: () => "/subscribed-prayers",
     }),
 
