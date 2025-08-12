@@ -1,22 +1,25 @@
-import React, { ComponentType } from "react";
+import React from "react";
 
+import {
+  ListViewProps,
+  SwipeableListProps,
+} from "../../../widgets/list-view/types/types.ts";
 import { ListView } from "../../../widgets/list-view/ui/list-view.tsx";
+import SkeletonList from "../../../widgets/skeleton/skeleton-list/ui/skeleton-list.tsx";
 import DeskCard from "../desk-card/ui/desk-card.tsx";
 import { Desk } from "../types/types.ts";
 
-type ColumnListProps = {
-  data: Desk[];
-  onPress: (id: number) => void;
-  emptyComponent?: React.ReactElement | ComponentType<any> | null;
-  isLoading: boolean;
-};
+type DeskListProps = ListViewProps<Desk> & SwipeableListProps;
 
 export const DeskList = ({
   data,
   onPress,
   emptyComponent,
+  fetchMore,
+  isLoadingMore = false,
+  hasMore = false,
   isLoading,
-}: ColumnListProps) => {
+}: DeskListProps) => {
   return (
     <ListView<Desk>
       data={data}
@@ -24,7 +27,16 @@ export const DeskList = ({
       renderItem={({ item }) => (
         <DeskCard name={item.name} onPress={() => onPress(item.id)} />
       )}
-      emptyComponent={emptyComponent}
+      emptyComponent={
+        isLoading || data?.length === 0 ? (
+          <SkeletonList />
+        ) : data?.length ? (
+          emptyComponent
+        ) : null
+      }
+      fetchMore={fetchMore}
+      isLoadingMore={isLoadingMore}
+      hasMore={hasMore}
     />
   );
 };

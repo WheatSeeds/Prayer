@@ -1,18 +1,16 @@
-import React, { ComponentType } from "react";
+import React from "react";
 
 import { SwipeToDelete } from "../../../shared/ui/swipe/ui/swipe-to-delete.tsx";
+import {
+  ListViewProps,
+  SwipeableListProps,
+} from "../../../widgets/list-view/types/types.ts";
 import { ListView } from "../../../widgets/list-view/ui/list-view.tsx";
+import SkeletonList from "../../../widgets/skeleton/skeleton-list/ui/skeleton-list.tsx";
 import DeskCard from "../../desk/desk-card/ui/desk-card.tsx";
 import { Column } from "../types/types.ts";
 
-type ColumnListProps = {
-  data: Column[];
-  onPress: (id: number) => void;
-  emptyComponent?: React.ReactElement | ComponentType<any> | null;
-  isSwipeable: boolean;
-  onSwipe: (id: number) => void;
-  isLoading?: boolean;
-};
+type ColumnListProps = ListViewProps<Column> & SwipeableListProps;
 
 export const ColumnList = ({
   data,
@@ -21,6 +19,9 @@ export const ColumnList = ({
   isSwipeable,
   onSwipe,
   isLoading,
+  fetchMore,
+  isLoadingMore = false,
+  hasMore = false,
 }: ColumnListProps) => {
   return (
     <ListView<Column>
@@ -38,7 +39,16 @@ export const ColumnList = ({
           <DeskCard name={item.title} onPress={() => onPress(item.id)} />
         );
       }}
-      emptyComponent={emptyComponent}
+      emptyComponent={
+        isLoading ? (
+          <SkeletonList />
+        ) : data?.length === 0 ? (
+          emptyComponent
+        ) : null
+      }
+      fetchMore={fetchMore}
+      isLoadingMore={isLoadingMore}
+      hasMore={hasMore}
     />
   );
 };

@@ -1,17 +1,16 @@
-import React, { ComponentType } from "react";
+import React from "react";
 
 import { SwipeToDelete } from "../../../shared/ui/swipe/ui/swipe-to-delete.tsx";
+import {
+  ListViewProps,
+  SwipeableListProps,
+} from "../../../widgets/list-view/types/types.ts";
 import { ListView } from "../../../widgets/list-view/ui/list-view.tsx";
+import SkeletonList from "../../../widgets/skeleton/skeleton-list/ui/skeleton-list.tsx";
 import PrayerCard from "../prayer-card/ui/prayer-card.tsx";
 import { Prayer } from "../types/types.ts";
 
-type PrayerListProps = {
-  data: Prayer[];
-  onPress: (id: number) => void;
-  emptyComponent?: React.ReactElement | ComponentType<any> | null;
-  isSwipeable?: boolean;
-  onSwipe: (id: number) => void;
-};
+type PrayerListProps = ListViewProps<Prayer> & SwipeableListProps;
 
 export const PrayerList = ({
   data,
@@ -19,6 +18,7 @@ export const PrayerList = ({
   emptyComponent,
   isSwipeable,
   onSwipe,
+  isLoading,
 }: PrayerListProps) => {
   return (
     <ListView<Prayer>
@@ -35,7 +35,13 @@ export const PrayerList = ({
           <PrayerCard prayerId={item.id} onPress={() => onPress(item.id)} />
         );
       }}
-      emptyComponent={emptyComponent}
+      emptyComponent={
+        isLoading || data?.length === 0 ? (
+          <SkeletonList />
+        ) : data?.length ? (
+          emptyComponent
+        ) : null
+      }
     />
   );
 };
