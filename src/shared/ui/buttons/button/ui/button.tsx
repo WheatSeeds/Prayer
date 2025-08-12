@@ -1,9 +1,13 @@
 import React from "react";
-import { ActivityIndicator, Pressable, Text } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-import { TYPOGRAPHY } from "../../../../assets/styles/typography.ts";
-import { ButtonProps } from "../types/types.ts";
-import { getButtonStyles } from "./styles/get-button-styles.ts";
+import SvgLoadingMediumDark from "../../../../../../shared/assets/icons/components/loading-medium-dark.tsx";
+import SvgLoadingMediumWhite from "../../../../../../shared/assets/icons/components/loading-medium-white.tsx";
+import RotatingLoader from "../../../../../widgets/loader/roating-loader.tsx";
+import { TYPOGRAPHY } from "../../../../assets/styles/typography";
+import { ButtonProps } from "../types/types";
+import { getButtonStyles } from "./styles/get-button-styles";
+import { buttonStyles } from "./styles/styles.ts";
 
 export const Button = ({
   size,
@@ -23,26 +27,36 @@ export const Button = ({
       }
     >
       {isLoading ? (
-        <ActivityIndicator
-          color={
-            getButtonStyles(variant, size, false, isLoading, isDisable)
-              .textColor
-          }
-        />
+        <RotatingLoader>
+          {variant === "primary" ? (
+            <SvgLoadingMediumWhite />
+          ) : (
+            <SvgLoadingMediumDark />
+          )}
+        </RotatingLoader>
       ) : (
-        <Text
-          style={[
-            {
-              color: getButtonStyles(variant, size, false, isLoading, isDisable)
-                .textColor,
-            },
-            TYPOGRAPHY.Body1_Medium_16pt,
-          ]}
-        >
-          {text}
-        </Text>
+        <View style={buttonStyles.content}>
+          {text && (
+            <Text
+              style={[
+                {
+                  color: getButtonStyles(
+                    variant,
+                    size,
+                    false,
+                    isLoading,
+                    isDisable,
+                  ).textColor,
+                },
+                TYPOGRAPHY.Body1_Medium_16pt,
+              ]}
+            >
+              {text}
+            </Text>
+          )}
+          {children}
+        </View>
       )}
-      {!isLoading && children}
     </Pressable>
   );
 };

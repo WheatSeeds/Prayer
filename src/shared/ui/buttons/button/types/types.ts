@@ -14,7 +14,7 @@ export type ButtonVariantKey = `${ButtonVariant}_${ButtonState}`;
 export type ButtonProps = {
   size: ButtonSize;
   variant: ButtonVariant;
-  text: string;
+  text?: string;
   children?: ReactNode;
   isLoading?: boolean;
   isDisable?: boolean;

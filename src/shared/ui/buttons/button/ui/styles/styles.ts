@@ -15,6 +15,12 @@ export const buttonStyles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 18,
   },
+  content: {
+    flexDirection: "row",
+    gap: 4,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
 
 export const buttonTextColors: Record<ButtonVariantKey, string> = {

@@ -9,7 +9,7 @@ import DoPrayerActionButton from "./do-prayer-action-button.tsx";
 type DoPrayerButtonProps = {
   prayerId: number;
   refetch: () => void;
-  lastPrayerTime?: string | null;
+  lastPrayerTime: string;
 };
 
 const DoPrayerButton = ({
