@@ -7,17 +7,19 @@ type Props = {
   prayerId: number;
 };
 export const CreateCommentForm = ({ refetch, prayerId }: Props) => {
-  const { control, handleSubmit, setError } = useCreateCommentForm();
+  const { control, handleSubmit, setError, formState } = useCreateCommentForm();
   const onSubmit = useCreateCommentSubmit(setError, prayerId);
 
   return (
     <InputCommentField
       name={"body"}
+      placeholder={"Enter your comment"}
       control={control}
       onSubmit={handleSubmit(async (data) => {
         await onSubmit(data);
         refetch();
       })}
+      isValid={formState.isValid}
     />
   );
 };
