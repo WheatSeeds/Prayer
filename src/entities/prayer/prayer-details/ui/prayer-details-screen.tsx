@@ -1,4 +1,5 @@
 import { CreateCommentForm } from "@features/comment/create-comment/ui/create-comment-form";
+import SkeletonGrid from "@widgets/skeleton/skeleton-grid/ui/skeleton-grid.tsx";
 import React from "react";
 import { FlatList, SafeAreaView, Text } from "react-native";
 
@@ -15,15 +16,16 @@ type Props = {
 };
 
 const PrayerDetailsScreen = ({ prayerId }: Props) => {
-  const { data: prayerData, refetch: refetchPrayer } =
-    useGetPrayerByIdQuery(prayerId);
+  const {
+    data: prayerData,
+    refetch: refetchPrayer,
+    isLoading,
+  } = useGetPrayerByIdQuery(prayerId);
   const { data: commentsData, refetch: refetchComments } =
     useGetPrayerCommentsQuery({ prayerId, limit: 20 });
 
   if (!prayerData) return null;
-
   const comments: Comment[] = commentsData?.data ?? [];
-
   return (
     <SafeAreaView style={styles.container}>
       <FlatList
@@ -32,7 +34,11 @@ const PrayerDetailsScreen = ({ prayerId }: Props) => {
         renderItem={({ item }) => <CommentBlock comment={item} />}
         ListHeaderComponent={
           <>
-            <PrayerStatsGrid prayerData={prayerData} />
+            {isLoading ? (
+              <SkeletonGrid />
+            ) : (
+              <PrayerStatsGrid prayerData={prayerData} />
+            )}
             <PrayerActions
               prayerId={prayerId}
               refetch={refetchPrayer}
