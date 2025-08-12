@@ -14,6 +14,17 @@ export const useSignInSubmit = (setError: UseFormSetError<AuthData>) => {
 
   return async (data: AuthData) => {
     const response = await dispatch(signIn(data));
-    console.log(response);
+    if (response.meta.requestStatus === "rejected") {
+      if (response.payload === "Ошибка входа") {
+        setError("email", {
+          type: "manual",
+          message: "Invalid email or password",
+        });
+        setError("password", {
+          type: "manual",
+          message: "Invalid email or password",
+        });
+      }
+    }
   };
 };
