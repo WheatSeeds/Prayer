@@ -1,9 +1,9 @@
-import type { IconButtonForm, IconButtonVariant } from "../../types/types.ts";
+import type { IconButtonForm, IconButtonVariant } from "../../types/types";
 import {
   iconButtonBackgroundColor,
   iconButtonForm,
   iconButtonStyles,
-} from "./styles.ts";
+} from "./styles";
 
 export const getIconButtonStyles = (
   variant: IconButtonVariant,

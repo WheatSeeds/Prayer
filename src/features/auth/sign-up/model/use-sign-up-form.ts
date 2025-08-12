@@ -1,7 +1,7 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 
-import { schema } from "./sign-up-schema.ts";
+import { schema } from "./sign-up-schema";
 
 export const useSignUpForm = () => {
   return useForm({

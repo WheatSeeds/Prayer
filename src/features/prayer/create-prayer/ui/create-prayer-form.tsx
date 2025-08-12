@@ -1,9 +1,9 @@
+import { InputDefaultField } from "@shared/ui/inputs/input-default/ui/input-default-field";
+import CreateFormModal from "@widgets/create-form-modal/ui/create-form-modal";
 import React from "react";
 
-import { InputDefaultField } from "../../../../shared/ui/inputs/input-default/ui/input-default-field.tsx";
-import CreateFormModal from "../../../../widgets/create-form-modal/ui/create-form-modal.tsx";
-import { useCreatePrayerForm } from "../model/use-create-prayer-form.ts";
-import { useCreatePrayerSubmit } from "../model/use-create-prayer-submit.ts";
+import { useCreatePrayerForm } from "../model/use-create-prayer-form";
+import { useCreatePrayerSubmit } from "../model/use-create-prayer-submit";
 
 type Props = {
   refresh: () => void;

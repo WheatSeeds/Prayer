@@ -1,10 +1,9 @@
+import { columnsApi } from "@entities/column/api/api";
+import { commentsApi } from "@entities/comments/api/api";
+import { desksApi } from "@entities/desk/api/api";
+import { prayersApi } from "@entities/prayer/api/api";
+import authReducer from "@features/auth/api/slice";
 import { configureStore } from "@reduxjs/toolkit";
-
-import { columnsApi } from "../entities/column/api/api.ts";
-import { commentsApi } from "../entities/comments/api/api.ts";
-import { desksApi } from "../entities/desk/api/api";
-import { prayersApi } from "../entities/prayer/api/api.ts";
-import authReducer from "../features/auth/api/slice";
 
 export const store = configureStore({
   reducer: {

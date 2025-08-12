@@ -1,9 +1,9 @@
+import DoPrayerButton from "@features/prayer/do-prayer/ui/do-prayer-button";
+import { SubscribeButton } from "@features/prayer/subscribe-prayer/ui/subscribe-button";
 import React from "react";
 import { View } from "react-native";
 
-import DoPrayerButton from "../../../../../features/prayer/do-prayer/ui/do-prayer-button.tsx";
-import { SubscribeButton } from "../../../../../features/prayer/subscribe-prayer/ui/subscribe-button.tsx";
-import { styles } from "./styles.ts";
+import { styles } from "./styles";
 
 type Props = {
   prayerId: number;

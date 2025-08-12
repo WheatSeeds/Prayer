@@ -1,12 +1,11 @@
-import React from "react";
-
 import {
   useGetSubscribedPrayersQuery,
   useSubscribePrayerMutation,
   useUnsubscribePrayerMutation,
-} from "../../../../entities/prayer/api/api.ts";
-import SvgCheckSubscribe from "../../../../shared/assets/icons/components/check-subscribe.tsx";
-import { Button } from "../../../../shared/ui/buttons/button/ui/button.tsx";
+} from "@entities/prayer/api/api";
+import SvgCheckSubscribe from "@shared/assets/icons/components/check-subscribe";
+import { Button } from "@shared/ui/buttons/button/ui/button";
+import React from "react";
 
 type SubscribeButtonProps = {
   prayerId: number;

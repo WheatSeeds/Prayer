@@ -1,6 +1,7 @@
-import { InputCommentField } from "../../../../shared/ui/inputs/input-comment/ui/input-comment-field.tsx";
-import { useCreateCommentForm } from "../model/use-create-comment-form.ts";
-import { useCreateCommentSubmit } from "../model/use-create-comment-submit.ts";
+import { InputCommentField } from "@shared/ui/inputs/input-comment/ui/input-comment-field";
+
+import { useCreateCommentForm } from "../model/use-create-comment-form";
+import { useCreateCommentSubmit } from "../model/use-create-comment-submit";
 
 type Props = {
   refetch: () => void;

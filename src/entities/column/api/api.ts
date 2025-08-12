@@ -1,8 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { CreatePrayerDto, Prayer } from "../../prayer/types/types.ts";
-import { Column, CreateColumnDto } from "../types/types.ts";
+import { CreatePrayerDto, Prayer } from "../../prayer/types/types";
+import { Column, CreateColumnDto } from "../types/types";
 
 export const columnsApi = createApi({
   reducerPath: "columnsApi",

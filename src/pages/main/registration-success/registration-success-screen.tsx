@@ -1,11 +1,11 @@
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
+import SvgFrame1 from "@shared/assets/icons/components/frame-1";
+import { Button } from "@shared/ui/buttons/button/ui/button";
 import React from "react";
 import { Text, View } from "react-native";
 
-import SvgFrame1 from "../../../shared/assets/icons/components/frame-1.tsx";
-import { Button } from "../../../shared/ui/buttons/button/ui/button.tsx";
-import { styles } from "./styles.ts";
+import { styles } from "./styles";
 type MainStackParamList = {
   GetStartedScreen: undefined;
   Tabbar: undefined;

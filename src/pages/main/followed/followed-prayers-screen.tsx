@@ -1,12 +1,11 @@
+import { useGetSubscribedPrayersQuery } from "@entities/prayer/api/api";
+import { PrayerList } from "@entities/prayer/prayer-list/prayer-list";
+import { Prayer } from "@entities/prayer/types/types";
+import { COLORS } from "@shared/assets/styles/colors";
+import { useFollowedNavigation } from "@shared/hooks/navigation/use-followed-navigation";
+import { EmptyContent } from "@widgets/empty-content-screen/ui/empty-content-screen";
 import React from "react";
 import { StyleSheet, View } from "react-native";
-
-import { useGetSubscribedPrayersQuery } from "../../../entities/prayer/api/api.ts";
-import { PrayerList } from "../../../entities/prayer/prayer-list/prayer-list.tsx";
-import { Prayer } from "../../../entities/prayer/types/types.ts";
-import { COLORS } from "../../../shared/assets/styles/colors.ts";
-import { useFollowedNavigation } from "../../../shared/hooks/navigation/use-followed-navigation.ts";
-import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
 
 export const FollowedPrayersScreen = () => {
   const { data, isLoading } = useGetSubscribedPrayersQuery();

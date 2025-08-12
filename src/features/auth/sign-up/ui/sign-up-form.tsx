@@ -1,10 +1,10 @@
+import { InputDefaultField } from "@shared/ui/inputs/input-default/ui/input-default-field";
+import { InputPasswordField } from "@shared/ui/inputs/input-password/input-password-field";
+import AuthForm from "@widgets/auth-form/ui/auth-form";
 import React from "react";
 
-import { InputDefaultField } from "../../../../shared/ui/inputs/input-default/ui/input-default-field.tsx";
-import { InputPasswordField } from "../../../../shared/ui/inputs/input-password/input-password-field.tsx";
-import AuthForm from "../../../../widgets/auth-form/ui/auth-form.tsx";
-import { useSignUpForm } from "../model/use-sign-up-form.ts";
-import { useSignUpSubmit } from "../model/use-sign-up-submit.ts";
+import { useSignUpForm } from "../model/use-sign-up-form";
+import { useSignUpSubmit } from "../model/use-sign-up-submit";
 
 const SignUpForm = () => {
   const { control, handleSubmit, setError, formState, getFieldState } =

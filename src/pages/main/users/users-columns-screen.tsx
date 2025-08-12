@@ -1,12 +1,11 @@
+import { ColumnList } from "@entities/column/column-list/column-list";
+import { useGetColumnsByDeskIdQuery } from "@entities/desk/api/api";
 import { RouteProp } from "@react-navigation/native";
+import { useUsersNavigation } from "@shared/hooks/navigation/use-users-navigation";
+import { useScroll } from "@shared/hooks/use-scroll/use-scroll";
+import { UsersStackParamList } from "@shared/lib/routing/main-stack/types/types";
+import { EmptyContent } from "@widgets/empty-content-screen/ui/empty-content-screen.tsx";
 import React from "react";
-
-import { ColumnList } from "../../../entities/column/column-list/column-list.tsx";
-import { useGetColumnsByDeskIdQuery } from "../../../entities/desk/api/api.ts";
-import { useUsersNavigation } from "../../../shared/hooks/navigation/use-users-navigation.ts";
-import { useScroll } from "../../../shared/hooks/use-scroll/use-scroll.ts";
-import { UsersStackParamList } from "../../../shared/lib/routing/main-stack/types/types.ts";
-import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
 
 type UsersPrayersScreenRouteProp = RouteProp<
   UsersStackParamList,

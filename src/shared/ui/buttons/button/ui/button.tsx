@@ -1,13 +1,13 @@
+import SvgLoadingMediumDark from "@shared/assets/icons/components/loading-medium-dark";
+import SvgLoadingMediumWhite from "@shared/assets/icons/components/loading-medium-white";
+import RotatingLoader from "@widgets/loader/roating-loader";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 
-import SvgLoadingMediumDark from "../../../../../../shared/assets/icons/components/loading-medium-dark.tsx";
-import SvgLoadingMediumWhite from "../../../../../../shared/assets/icons/components/loading-medium-white.tsx";
-import RotatingLoader from "../../../../../widgets/loader/roating-loader.tsx";
 import { TYPOGRAPHY } from "../../../../assets/styles/typography";
 import { ButtonProps } from "../types/types";
 import { getButtonStyles } from "./styles/get-button-styles";
-import { buttonStyles } from "./styles/styles.ts";
+import { buttonStyles } from "./styles/styles";
 
 export const Button = ({
   size,

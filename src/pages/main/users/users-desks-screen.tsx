@@ -1,10 +1,9 @@
+import { useGetDesksQuery } from "@entities/desk/api/api";
+import { DeskList } from "@entities/desk/desk-list/desk-list";
+import { useUsersNavigation } from "@shared/hooks/navigation/use-users-navigation";
+import { useScroll } from "@shared/hooks/use-scroll/use-scroll";
+import { EmptyContent } from "@widgets/empty-content-screen/ui/empty-content-screen";
 import React from "react";
-
-import { useGetDesksQuery } from "../../../entities/desk/api/api";
-import { DeskList } from "../../../entities/desk/desk-list/desk-list";
-import { useUsersNavigation } from "../../../shared/hooks/navigation/use-users-navigation";
-import { useScroll } from "../../../shared/hooks/use-scroll/use-scroll.ts";
-import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen";
 
 export const UsersDesksScreen = () => {
   const {

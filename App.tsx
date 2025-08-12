@@ -4,7 +4,7 @@ import { enableScreens } from "react-native-screens";
 import { Provider } from "react-redux";
 
 import { AppNavigator } from "./src/app/app-navigator";
-import { store } from "./src/app/store.ts";
+import { store } from "./src/app/store";
 
 enableScreens();
 function App() {

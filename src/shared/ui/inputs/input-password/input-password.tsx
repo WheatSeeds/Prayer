@@ -1,8 +1,8 @@
 import React, { forwardRef } from "react";
 import { TextInput } from "react-native";
 
-import { useToggle } from "../../../hooks/useToggle.ts";
-import { BaseInput, BaseInputProps } from "../base-input/ui/base-input.tsx";
+import { useToggle } from "../../../hooks/use-toggle";
+import { BaseInput, BaseInputProps } from "../base-input/ui/base-input";
 import { SecureButton } from "./secure-button";
 
 export const InputPassword = forwardRef<TextInput, BaseInputProps>(

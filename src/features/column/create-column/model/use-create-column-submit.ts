@@ -1,6 +1,5 @@
+import { useCreateColumnMutation } from "@entities/column/api/api";
 import { UseFormSetError } from "react-hook-form";
-
-import { useCreateColumnMutation } from "../../../../entities/column/api/api.ts";
 
 type ColumnData = {
   title: string;

@@ -1,6 +1,5 @@
+import { COLORS } from "@shared/assets/styles/colors";
 import { StyleSheet } from "react-native";
-
-import { COLORS } from "../../../../shared/assets/styles/colors.ts";
 
 export const styles = StyleSheet.create({
   container: {

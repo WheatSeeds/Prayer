@@ -1,13 +1,13 @@
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { COLORS } from "@shared/assets/styles/colors";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography";
+import { Button } from "@shared/ui/buttons/button/ui/button";
 import type { ReactNode } from "react";
 import React from "react";
 import { ImageBackground, Text, View } from "react-native";
 
-import { COLORS } from "../../../shared/assets/styles/colors.ts";
-import { TYPOGRAPHY } from "../../../shared/assets/styles/typography.ts";
-import { Button } from "../../../shared/ui/buttons/button/ui/button.tsx";
-import { styles } from "./styles.ts";
+import { styles } from "./styles";
 
 type FormProps = {
   title: string;
@@ -43,7 +43,7 @@ const AuthForm = ({
 
   return (
     <ImageBackground
-      source={require("../../../shared/assets/background/Pattern.png")}
+      source={require("@shared/assets/background/Pattern.png")}
       resizeMode="repeat"
       style={{ flex: 1 }}
     >

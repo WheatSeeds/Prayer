@@ -1,12 +1,12 @@
+import { LogoutButton } from "@features/auth/log-out/ui/logout-button";
+import { UsersColumnsScreen } from "@pages/main/users/users-columns-screen";
+import { UsersDesksScreen } from "@pages/main/users/users-desks-screen";
+import { UsersPrayerDetailsScreen } from "@pages/main/users/users-prayer-details-screen";
+import { UsersPrayersScreen } from "@pages/main/users/users-prayers-screen";
 import { createStackNavigator } from "@react-navigation/stack";
 
-import { LogoutButton } from "../../../../../features/auth/log-out/ui/logout-button.tsx";
-import { UsersColumnsScreen } from "../../../../../pages/main/users/users-columns-screen.tsx";
-import { UsersDesksScreen } from "../../../../../pages/main/users/users-desks-screen.tsx";
-import { UsersPrayerDetailsScreen } from "../../../../../pages/main/users/users-prayer-details-screen.tsx";
-import { UsersPrayersScreen } from "../../../../../pages/main/users/users-prayers-screen.tsx";
-import { mainHeaderStyles } from "../../../../utils/header-styles.ts";
-import { UsersStackParamList } from "../types/types.ts";
+import { mainHeaderStyles } from "../../../../utils/header-styles";
+import { UsersStackParamList } from "../types/types";
 
 const UsersStack = createStackNavigator<UsersStackParamList>();
 

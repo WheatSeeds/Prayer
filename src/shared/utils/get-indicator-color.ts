@@ -1,4 +1,4 @@
-import { COLORS } from "../assets/styles/colors.ts";
+import { COLORS } from "../assets/styles/colors";
 
 export const getIndicatorColor = (lastPrayerTime?: string) => {
   if (!lastPrayerTime) return COLORS.CARD_INDICATOR_ORANGE;

@@ -1,8 +1,8 @@
 import React from "react";
 import { Pressable, View } from "react-native";
 
-import { IconButtonProps } from "../types/types.ts";
-import { getIconButtonStyles } from "./styles/get-icon-button-styles.ts";
+import { IconButtonProps } from "../types/types";
+import { getIconButtonStyles } from "./styles/get-icon-button-styles";
 
 export const IconButton = ({
   variant,

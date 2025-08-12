@@ -1,8 +1,8 @@
+import { getToken } from "@features/auth/api/auth-token";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { getToken } from "../../../features/auth/api/auth-token.ts";
-import { ColumnsResponse } from "../../column/types/types.ts";
-import { Desk, DeskListResponse } from "../types/types.ts";
+import { ColumnsResponse } from "../../column/types/types";
+import { Desk, DeskListResponse } from "../types/types";
 
 export const desksApi = createApi({
   reducerPath: "desksApi",

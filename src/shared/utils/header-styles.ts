@@ -1,7 +1,7 @@
 import { StackNavigationOptions } from "@react-navigation/stack";
 
-import { COLORS } from "../assets/styles/colors.ts";
-import { TYPOGRAPHY } from "../assets/styles/typography.ts";
+import { COLORS } from "../assets/styles/colors";
+import { TYPOGRAPHY } from "../assets/styles/typography";
 
 export const mainHeaderStyles = {
   headerTitleStyle: {

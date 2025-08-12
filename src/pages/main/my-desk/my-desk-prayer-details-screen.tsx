@@ -1,7 +1,6 @@
+import PrayerDetailsScreen from "@entities/prayer/prayer-details/ui/prayer-details-screen";
 import { RouteProp } from "@react-navigation/native";
-
-import PrayerDetailsScreen from "../../../entities/prayer/prayer-details/ui/prayer-details-screen.tsx";
-import { MyDeskStackParamList } from "../../../shared/lib/routing/main-stack/types/types.ts";
+import { MyDeskStackParamList } from "@shared/lib/routing/main-stack/types/types";
 
 type MyDeskPrayerDetailsScreenRouteProp = RouteProp<
   MyDeskStackParamList,

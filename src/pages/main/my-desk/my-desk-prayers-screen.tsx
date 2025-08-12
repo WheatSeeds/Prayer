@@ -1,15 +1,14 @@
+import { useGetPrayersByColumnIdQuery } from "@entities/column/api/api";
+import { useDeletePrayerMutation } from "@entities/prayer/api/api";
+import { PrayerList } from "@entities/prayer/prayer-list/prayer-list";
+import { CreatePrayerForm } from "@features/prayer/create-prayer/ui/create-prayer-form";
 import { RouteProp } from "@react-navigation/native";
+import { useMyDeskNavigation } from "@shared/hooks/navigation/use-my-desk-navigation";
+import { MyDeskStackParamList } from "@shared/lib/routing/main-stack/types/types";
+import { CreateButton } from "@widgets/create-button/ui/create-button";
+import { EmptyContent } from "@widgets/empty-content-screen/ui/empty-content-screen";
 import React from "react";
 import { StyleSheet, View } from "react-native";
-
-import { useGetPrayersByColumnIdQuery } from "../../../entities/column/api/api.ts";
-import { useDeletePrayerMutation } from "../../../entities/prayer/api/api.ts";
-import { PrayerList } from "../../../entities/prayer/prayer-list/prayer-list.tsx";
-import { CreatePrayerForm } from "../../../features/prayer/create-prayer/ui/create-prayer-form.tsx";
-import { useMyDeskNavigation } from "../../../shared/hooks/navigation/use-my-desk-navigation.ts";
-import { MyDeskStackParamList } from "../../../shared/lib/routing/main-stack/types/types.ts";
-import { CreateButton } from "../../../widgets/create-button/ui/create-button.tsx";
-import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
 
 type MyDeskPrayersScreenRouteProp = RouteProp<
   MyDeskStackParamList,

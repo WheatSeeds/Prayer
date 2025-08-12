@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 import { User } from "../types/types";
-import { logout, signIn, signUp } from "./api.ts";
+import { logout, signIn, signUp } from "./api";
 
 type AuthState = {
   user: User | null;

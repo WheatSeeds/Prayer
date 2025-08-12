@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-import {
-  PaginatedResponse,
-  PaginationParams,
-  UseScrollResult,
-} from "./types.ts";
+import { PaginatedResponse, PaginationParams, UseScrollResult } from "./types";
 
 export function useScroll<TItem, TParams extends Record<string, any>>(
   useQueryHook: (

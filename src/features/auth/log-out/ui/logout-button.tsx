@@ -1,12 +1,12 @@
+import { AppDispatch } from "@app/store";
+import SvgExit from "@shared/assets/icons/components/exit";
+import { IconButton } from "@shared/ui/buttons/icon-button/ui/icon-button";
+import { UIModal } from "@shared/ui/modal/ui/modal";
+import ConfirmLogOutModal from "@widgets/confirm-log-out-modal/ui/confirm-log-out-modal";
 import React from "react";
 import { useDispatch } from "react-redux";
 
-import { AppDispatch } from "../../../../app/store.ts";
-import SvgExit from "../../../../shared/assets/icons/components/exit.tsx";
-import { IconButton } from "../../../../shared/ui/buttons/icon-button/ui/icon-button.tsx";
-import { UIModal } from "../../../../shared/ui/modal/ui/modal.tsx";
-import ConfirmLogOutModal from "../../../../widgets/confirm-log-out-modal/ui/confirm-log-out-modal.tsx";
-import { logout } from "../../api/api.ts";
+import { logout } from "../../api/api";
 
 export const LogoutButton = () => {
   const dispatch = useDispatch<AppDispatch>();

@@ -1,10 +1,10 @@
-import SvgMyDesk from "../../../assets/icons/components/my-desk.tsx";
-import SvgSubscribers from "../../../assets/icons/components/subscribers.tsx";
-import SvgUsersDesks from "../../../assets/icons/components/users-desks.tsx";
-import { FollowedStackScreen } from "../../../lib/routing/main-stack/stacks/followed-stack-screen.tsx";
-import { MyDeskStackScreen } from "../../../lib/routing/main-stack/stacks/my-desk-stack-screen.tsx";
-import { UsersStackScreen } from "../../../lib/routing/main-stack/stacks/users-stack-screen.tsx";
-import { TabsConfig } from "../types/types.ts";
+import SvgMyDesk from "../../../assets/icons/components/my-desk";
+import SvgSubscribers from "../../../assets/icons/components/subscribers";
+import SvgUsersDesks from "../../../assets/icons/components/users-desks";
+import { FollowedStackScreen } from "../../../lib/routing/main-stack/stacks/followed-stack-screen";
+import { MyDeskStackScreen } from "../../../lib/routing/main-stack/stacks/my-desk-stack-screen";
+import { UsersStackScreen } from "../../../lib/routing/main-stack/stacks/users-stack-screen";
+import { TabsConfig } from "../types/types";
 
 export const tabsConfig: TabsConfig[] = [
   {

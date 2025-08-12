@@ -1,3 +1,4 @@
+import SvgPaperAirplane from "@shared/assets/icons/components/paper-airplane";
 import React from "react";
 import {
   type FieldValues,
@@ -5,10 +6,9 @@ import {
   type UseControllerProps,
 } from "react-hook-form";
 
-import SvgPaperAirplane from "../../../../../../shared/assets/icons/components/paper-airplane.tsx";
-import { IconButton } from "../../../buttons/icon-button/ui/icon-button.tsx";
-import { BaseInputProps } from "../../base-input/ui/base-input.tsx";
-import { InputComment } from "./input-comment.tsx";
+import { IconButton } from "../../../buttons/icon-button/ui/icon-button";
+import { BaseInputProps } from "../../base-input/ui/base-input";
+import { InputComment } from "./input-comment";
 
 type InputCommentProps = {
   onSubmit: () => void;

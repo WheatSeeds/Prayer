@@ -44,7 +44,7 @@ export default tseslint.config(
       },
       "import/resolver": {
         node: {
-          extensions: [".js", ".jsx", ".ts", ".tsx"],
+          extensions: [".js", ".jsx", "", ""],
         },
       },
       "import/ignore": ["react-native", "babel.config.js"],

@@ -1,10 +1,10 @@
 import React, { forwardRef, useState } from "react";
 import { Text, TextInput, TextInputProps, View } from "react-native";
 
-import SvgCheck from "../../../../assets/icons/components/check.tsx";
-import { COLORS } from "../../../../assets/styles/colors.ts";
-import { TYPOGRAPHY } from "../../../../assets/styles/typography.ts";
-import { styles } from "./styles.ts";
+import SvgCheck from "../../../../assets/icons/components/check";
+import { COLORS } from "../../../../assets/styles/colors";
+import { TYPOGRAPHY } from "../../../../assets/styles/typography";
+import { styles } from "./styles";
 
 export interface BaseInputProps extends Omit<TextInputProps, "style"> {
   label?: string;

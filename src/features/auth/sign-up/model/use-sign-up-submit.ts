@@ -1,11 +1,11 @@
+import { AppDispatch } from "@app/store";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
+import { RegistrationStackParamList } from "@shared/lib/routing/main-stack/types/types";
 import { UseFormSetError } from "react-hook-form";
 import { useDispatch } from "react-redux";
 
-import { AppDispatch } from "../../../../app/store.ts";
-import { RegistrationStackParamList } from "../../../../shared/lib/routing/main-stack/types/types.ts";
-import { signUp } from "../../api/api.ts";
+import { signUp } from "../../api/api";
 
 type AuthData = {
   name: string;

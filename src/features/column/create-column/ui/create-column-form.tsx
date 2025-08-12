@@ -1,7 +1,8 @@
-import { InputDefaultField } from "../../../../shared/ui/inputs/input-default/ui/input-default-field.tsx";
-import CreateFormModal from "../../../../widgets/create-form-modal/ui/create-form-modal.tsx";
-import { useCreateColumnForm } from "../model/use-create-column-form.ts";
-import { useCreateColumnSubmit } from "../model/use-create-column-submit.ts";
+import { InputDefaultField } from "@shared/ui/inputs/input-default/ui/input-default-field";
+import CreateFormModal from "@widgets/create-form-modal/ui/create-form-modal";
+
+import { useCreateColumnForm } from "../model/use-create-column-form";
+import { useCreateColumnSubmit } from "../model/use-create-column-submit";
 type Props = {
   refresh: () => void;
   toggle: { onDisableToggle: () => void };

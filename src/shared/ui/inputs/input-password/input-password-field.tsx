@@ -5,8 +5,8 @@ import {
   type UseControllerProps,
 } from "react-hook-form";
 
-import { BaseInputProps } from "../base-input/ui/base-input.tsx";
-import { InputPassword } from "./input-password.tsx";
+import { BaseInputProps } from "../base-input/ui/base-input";
+import { InputPassword } from "./input-password";
 
 export function InputPasswordField<T extends FieldValues>({
   name,

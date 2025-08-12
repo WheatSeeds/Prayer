@@ -1,14 +1,14 @@
+import { CreateCommentForm } from "@features/comment/create-comment/ui/create-comment-form";
 import React from "react";
 import { FlatList, SafeAreaView, Text } from "react-native";
 
-import { CreateCommentForm } from "../../../../features/comment/create-comment/ui/create-comment-form.tsx";
-import { useGetPrayerCommentsQuery } from "../../../comments/api/api.ts";
-import CommentBlock from "../../../comments/comment/ui/comment.tsx";
-import { Comment } from "../../../comments/types/types.ts";
-import { useGetPrayerByIdQuery } from "../../api/api.ts";
-import { PrayerActions } from "../actions/ui/prayer-actions.tsx";
-import { PrayerStatsGrid } from "../stats-grid/ui/prayer-stats-grid.tsx";
-import { styles } from "./styles.ts";
+import { useGetPrayerCommentsQuery } from "../../../comments/api/api";
+import CommentBlock from "../../../comments/comment/ui/comment";
+import { Comment } from "../../../comments/types/types";
+import { useGetPrayerByIdQuery } from "../../api/api";
+import { PrayerActions } from "../actions/ui/prayer-actions";
+import { PrayerStatsGrid } from "../stats-grid/ui/prayer-stats-grid";
+import { styles } from "./styles";
 
 type Props = {
   prayerId: number;

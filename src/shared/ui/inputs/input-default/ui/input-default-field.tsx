@@ -5,7 +5,7 @@ import {
   type UseControllerProps,
 } from "react-hook-form";
 
-import { BaseInputProps } from "../../base-input/ui/base-input.tsx";
+import { BaseInputProps } from "../../base-input/ui/base-input";
 import { InputDefault } from "./input-default";
 
 export function InputDefaultField<T extends FieldValues>({

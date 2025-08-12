@@ -1,8 +1,8 @@
+import { Button } from "@shared/ui/buttons/button/ui/button";
 import React from "react";
 import { Text, View } from "react-native";
 
-import { Button } from "../../../shared/ui/buttons/button/ui/button.tsx";
-import { styles } from "./styles.ts";
+import { styles } from "./styles";
 
 type ConfirmLogOutModalProps = {
   handleLogout: () => void;

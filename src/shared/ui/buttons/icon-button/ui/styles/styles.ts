@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-import { COLORS } from "../../../../../assets/styles/colors.ts";
+import { COLORS } from "../../../../../assets/styles/colors";
 
 export const iconButtonStyles = StyleSheet.create({
   base: {

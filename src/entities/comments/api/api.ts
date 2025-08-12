@@ -1,11 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import {
-  Comment,
-  CommentListResponse,
-  CreateCommentDto,
-} from "../types/types.ts";
+import { Comment, CommentListResponse, CreateCommentDto } from "../types/types";
 
 export const commentsApi = createApi({
   reducerPath: "commentsApi",

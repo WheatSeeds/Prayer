@@ -1,9 +1,9 @@
+import { TYPOGRAPHY } from "@shared/assets/styles/typography";
+import { formatDate } from "@shared/utils/format-date";
 import React from "react";
 import { Text, View } from "react-native";
 
-import { TYPOGRAPHY } from "../../../../../shared/assets/styles/typography.ts";
-import { formatDate } from "../../../../../shared/utils/format-date.ts";
-import { styles } from "./styles.ts";
+import { styles } from "./styles";
 
 type Props = {
   prayerData: {

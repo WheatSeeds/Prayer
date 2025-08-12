@@ -1,15 +1,15 @@
+import { LogoutButton } from "@features/auth/log-out/ui/logout-button";
+import MyDeskColumnsScreen from "@pages/main/my-desk/my-desk-columns-screen";
+import { MyDeskPrayerDetailsScreen } from "@pages/main/my-desk/my-desk-prayer-details-screen";
+import MyDeskPrayersScreen from "@pages/main/my-desk/my-desk-prayers-screen";
 import { createStackNavigator } from "@react-navigation/stack";
 import { View } from "react-native";
 
-import { LogoutButton } from "../../../../../features/auth/log-out/ui/logout-button.tsx";
-import MyDeskColumnsScreen from "../../../../../pages/main/my-desk/my-desk-columns-screen.tsx";
-import { MyDeskPrayerDetailsScreen } from "../../../../../pages/main/my-desk/my-desk-prayer-details-screen.tsx";
-import MyDeskPrayersScreen from "../../../../../pages/main/my-desk/my-desk-prayers-screen.tsx";
 import {
   mainHeaderStyles,
   secondaryHeaderStyles,
-} from "../../../../utils/header-styles.ts";
-import { MyDeskStackParamList } from "../types/types.ts";
+} from "../../../../utils/header-styles";
+import { MyDeskStackParamList } from "../types/types";
 
 const MyDeskStack = createStackNavigator<MyDeskStackParamList>();
 

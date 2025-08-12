@@ -1,9 +1,9 @@
+import { getIndicatorColor } from "@shared/utils/get-indicator-color";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { getIndicatorColor } from "../../../../shared/utils/get-indicator-color.ts";
-import { useGetPrayerByIdQuery } from "../../api/api.ts";
-import { styles } from "./styles.ts";
+import { useGetPrayerByIdQuery } from "../../api/api";
+import { styles } from "./styles";
 
 type PrayerCardProps = {
   prayerId: number;

@@ -2,13 +2,13 @@ import {
   ButtonState,
   ButtonVariant,
   ButtonVariantKey,
-} from "../../types/types.ts";
+} from "../../types/types";
 import {
   buttonBackgroundColors,
   buttonSize,
   buttonStyles,
   buttonTextColors,
-} from "./styles.ts";
+} from "./styles";
 
 export const getButtonStyles = (
   variant: ButtonVariant,

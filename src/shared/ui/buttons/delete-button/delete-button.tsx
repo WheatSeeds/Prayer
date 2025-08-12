@@ -1,8 +1,8 @@
+import SvgTrash from "@shared/assets/icons/components/trash";
 import React from "react";
 import { Pressable, StyleSheet } from "react-native";
 
-import SvgTrash from "../../../../../shared/assets/icons/components/trash.tsx";
-import { COLORS } from "../../../assets/styles/colors.ts";
+import { COLORS } from "../../../assets/styles/colors";
 type DeleteButtonProps = {
   variant: "initial" | "secondary";
   onPress: () => void;

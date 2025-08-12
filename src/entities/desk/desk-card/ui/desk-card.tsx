@@ -1,8 +1,8 @@
+import { TYPOGRAPHY } from "@shared/assets/styles/typography";
 import React from "react";
 import { Text, TouchableOpacity } from "react-native";
 
-import { TYPOGRAPHY } from "../../../../shared/assets/styles/typography.ts";
-import { styles } from "./styles.ts";
+import { styles } from "./styles";
 
 type DeskCardProps = {
   name: string;

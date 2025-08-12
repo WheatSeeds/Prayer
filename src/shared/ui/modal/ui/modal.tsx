@@ -6,8 +6,8 @@ import {
   View,
 } from "react-native";
 
-import { COLORS } from "../../../assets/styles/colors.ts";
-import { useToggle, UseToggleProps } from "../../../hooks/useToggle.ts";
+import { COLORS } from "../../../assets/styles/colors";
+import { useToggle, UseToggleProps } from "../../../hooks/use-toggle";
 
 type ModalProps = {
   children?: React.ReactNode | ((toggle: UseToggleProps) => React.ReactNode);

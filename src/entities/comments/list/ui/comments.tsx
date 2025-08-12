@@ -1,12 +1,12 @@
+import { CreateCommentForm } from "@features/comment/create-comment/ui/create-comment-form";
+import { ListView } from "@widgets/list-view/ui/list-view";
 import React from "react";
 import { Text, View } from "react-native";
 
-import { CreateCommentForm } from "../../../../features/comment/create-comment/ui/create-comment-form.tsx";
-import { ListView } from "../../../../widgets/list-view/ui/list-view.tsx";
-import { useGetPrayerCommentsQuery } from "../../api/api.ts";
-import CommentBlock from "../../comment/ui/comment.tsx";
-import { Comment } from "../../types/types.ts";
-import { styles } from "./styles.ts";
+import { useGetPrayerCommentsQuery } from "../../api/api";
+import CommentBlock from "../../comment/ui/comment";
+import { Comment } from "../../types/types";
+import { styles } from "./styles";
 type CommentsProps = {
   prayerId: number;
 };

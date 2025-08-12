@@ -1,14 +1,14 @@
-import React from "react";
-
-import { SwipeToDelete } from "../../../shared/ui/swipe/ui/swipe-to-delete.tsx";
+import { SwipeToDelete } from "@shared/ui/swipe/ui/swipe-to-delete";
 import {
   ListViewProps,
   SwipeableListProps,
-} from "../../../widgets/list-view/types/types.ts";
-import { ListView } from "../../../widgets/list-view/ui/list-view.tsx";
-import SkeletonList from "../../../widgets/skeleton/skeleton-list/ui/skeleton-list.tsx";
-import PrayerCard from "../prayer-card/ui/prayer-card.tsx";
-import { Prayer } from "../types/types.ts";
+} from "@widgets/list-view/types/types";
+import { ListView } from "@widgets/list-view/ui/list-view";
+import SkeletonList from "@widgets/skeleton/skeleton-list/ui/skeleton-list";
+import React from "react";
+
+import PrayerCard from "../prayer-card/ui/prayer-card";
+import { Prayer } from "../types/types";
 
 type PrayerListProps = ListViewProps<Prayer> & SwipeableListProps;
 
@@ -36,9 +36,9 @@ export const PrayerList = ({
         );
       }}
       emptyComponent={
-        isLoading || data?.length === 0 ? (
+        isLoading ? (
           <SkeletonList />
-        ) : data?.length ? (
+        ) : data?.length === 0 ? (
           emptyComponent
         ) : null
       }

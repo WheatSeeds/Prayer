@@ -1,9 +1,8 @@
+import { COLORS } from "@shared/assets/styles/colors";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography";
+import { Button } from "@shared/ui/buttons/button/ui/button";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import { COLORS } from "../../../shared/assets/styles/colors.ts";
-import { TYPOGRAPHY } from "../../../shared/assets/styles/typography.ts";
-import { Button } from "../../../shared/ui/buttons/button/ui/button.tsx";
 
 type Props = {
   onClose: () => void;

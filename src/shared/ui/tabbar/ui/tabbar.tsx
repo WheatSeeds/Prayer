@@ -1,10 +1,10 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import React from "react";
 
-import { COLORS } from "../../../assets/styles/colors.ts";
-import { tabsConfig } from "../model/tabs-config.ts";
-import { TabLabel } from "../tab-label/ui/tab-label.tsx";
-import { tabBarOptions } from "../types/types.ts";
+import { COLORS } from "../../../assets/styles/colors";
+import { tabsConfig } from "../model/tabs-config";
+import { TabLabel } from "../tab-label/ui/tab-label";
+import { tabBarOptions } from "../types/types";
 
 const Tab = createBottomTabNavigator();
 

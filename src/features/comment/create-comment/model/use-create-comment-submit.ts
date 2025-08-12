@@ -1,6 +1,5 @@
+import { useCreatePrayerCommentMutation } from "@entities/comments/api/api";
 import { UseFormSetError } from "react-hook-form";
-
-import { useCreatePrayerCommentMutation } from "../../../../entities/comments/api/api.ts";
 
 type FormData = {
   body: string;

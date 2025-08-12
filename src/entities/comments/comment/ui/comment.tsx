@@ -1,9 +1,9 @@
+import { formatDate } from "@shared/utils/format-date";
 import React from "react";
 import { Text, View } from "react-native";
 
-import { formatDate } from "../../../../shared/utils/format-date.ts";
-import { Comment } from "../../types/types.ts";
-import { styles } from "./styles.ts";
+import { Comment } from "../../types/types";
+import { styles } from "./styles";
 
 type CommentProps = {
   comment: Comment;

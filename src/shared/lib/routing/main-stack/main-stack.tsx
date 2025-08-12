@@ -1,8 +1,8 @@
+import RegistrationSuccessScreen from "@pages/main/registration-success/registration-success-screen";
 import { createStackNavigator } from "@react-navigation/stack";
 import React from "react";
 
-import RegistrationSuccessScreen from "../../../../pages/main/registration-success/registration-success-screen.tsx";
-import { Tabbar } from "../../../ui/tabbar/ui/tabbar.tsx";
+import { Tabbar } from "../../../ui/tabbar/ui/tabbar";
 const Stack = createStackNavigator();
 
 const MainStack = () => {

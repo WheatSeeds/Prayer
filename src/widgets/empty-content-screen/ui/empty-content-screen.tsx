@@ -1,10 +1,10 @@
+import SvgArrow from "@shared/assets/icons/components/arrow";
+import SvgSearch from "@shared/assets/icons/components/search";
+import SvgSketch from "@shared/assets/icons/components/sketch";
 import React from "react";
 import { Text, View } from "react-native";
 
-import SvgArrow from "../../../../shared/assets/icons/components/arrow.tsx";
-import SvgSearch from "../../../../shared/assets/icons/components/search.tsx";
-import SvgSketch from "../../../../shared/assets/icons/components/sketch.tsx";
-import { styles } from "./styles.ts";
+import { styles } from "./styles";
 
 type EmptyContentProps = {
   text: string;

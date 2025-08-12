@@ -1,7 +1,7 @@
 import React, { useCallback } from "react";
 import { FlatList, View } from "react-native";
 
-import { ListViewProps } from "../types/types.ts";
+import { ListViewProps } from "../types/types";
 
 export function ListView<T>({
   data,

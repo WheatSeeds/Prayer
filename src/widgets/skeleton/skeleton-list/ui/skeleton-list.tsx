@@ -1,6 +1,6 @@
 import React from "react";
 
-import Skeleton from "../../ui/skeleton.tsx";
+import Skeleton from "../../ui/skeleton";
 
 const SkeletonList = () => {
   return (

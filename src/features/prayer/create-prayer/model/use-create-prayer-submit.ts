@@ -1,6 +1,5 @@
+import { useCreatePrayerInColumnMutation } from "@entities/column/api/api";
 import { UseFormSetError } from "react-hook-form";
-
-import { useCreatePrayerInColumnMutation } from "../../../../entities/column/api/api.ts";
 
 type PrayerData = {
   title: string;

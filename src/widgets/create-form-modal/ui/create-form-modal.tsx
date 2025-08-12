@@ -1,9 +1,9 @@
+import { TYPOGRAPHY } from "@shared/assets/styles/typography";
+import { Button } from "@shared/ui/buttons/button/ui/button";
 import React, { ReactNode } from "react";
 import { Text, View } from "react-native";
 
-import { TYPOGRAPHY } from "../../../shared/assets/styles/typography.ts";
-import { Button } from "../../../shared/ui/buttons/button/ui/button.tsx";
-import { styles } from "./styles.ts";
+import { styles } from "./styles";
 
 type MessageModalProps = {
   children: ReactNode;

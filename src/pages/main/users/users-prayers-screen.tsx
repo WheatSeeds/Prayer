@@ -1,12 +1,11 @@
+import { useGetPrayersByColumnIdQuery } from "@entities/column/api/api";
+import { PrayerList } from "@entities/prayer/prayer-list/prayer-list";
 import { RouteProp } from "@react-navigation/native";
+import { useUsersNavigation } from "@shared/hooks/navigation/use-users-navigation";
+import { UsersStackParamList } from "@shared/lib/routing/main-stack/types/types";
+import { EmptyContent } from "@widgets/empty-content-screen/ui/empty-content-screen";
 import React from "react";
 import { StyleSheet, View } from "react-native";
-
-import { useGetPrayersByColumnIdQuery } from "../../../entities/column/api/api.ts";
-import { PrayerList } from "../../../entities/prayer/prayer-list/prayer-list.tsx";
-import { useUsersNavigation } from "../../../shared/hooks/navigation/use-users-navigation.ts";
-import { UsersStackParamList } from "../../../shared/lib/routing/main-stack/types/types.ts";
-import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
 
 type UsersPrayersScreenRouteProp = RouteProp<
   UsersStackParamList,

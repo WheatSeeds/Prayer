@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle } from "react-native";
 
-import { COLORS } from "../../../../../assets/styles/colors.ts";
-import { ButtonSize, ButtonVariantKey } from "../../types/types.ts";
+import { COLORS } from "../../../../../assets/styles/colors";
+import { ButtonSize, ButtonVariantKey } from "../../types/types";
 
 export const buttonSize: Record<Lowercase<ButtonSize>, ViewStyle> = {
   large: { width: 327, height: 54 },

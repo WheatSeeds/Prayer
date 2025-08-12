@@ -1,8 +1,8 @@
+import { InputDefaultField } from "@shared/ui/inputs/input-default/ui/input-default-field";
+import { InputPasswordField } from "@shared/ui/inputs/input-password/input-password-field";
+import AuthForm from "@widgets/auth-form/ui/auth-form";
 import React from "react";
 
-import { InputDefaultField } from "../../../../shared/ui/inputs/input-default/ui/input-default-field.tsx";
-import { InputPasswordField } from "../../../../shared/ui/inputs/input-password/input-password-field.tsx";
-import AuthForm from "../../../../widgets/auth-form/ui/auth-form.tsx";
 import { useSignInForm } from "../model/use-sign-in-form";
 import { useSignInSubmit } from "../model/use-sign-in-submit";
 

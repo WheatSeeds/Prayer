@@ -1,10 +1,10 @@
+import { useDoPrayerMutation } from "@entities/prayer/api/api";
+import { UIModal } from "@shared/ui/modal/ui/modal";
+import { canDoPrayer } from "@shared/utils/can-do-prayer";
 import React, { useState } from "react";
 
-import { useDoPrayerMutation } from "../../../../entities/prayer/api/api.ts";
-import { UIModal } from "../../../../shared/ui/modal/ui/modal.tsx";
-import { canDoPrayer } from "../../../../shared/utils/can-do-prayer.ts";
-import PrayerError from "../prayer-error.tsx";
-import DoPrayerActionButton from "./do-prayer-action-button.tsx";
+import PrayerError from "../prayer-error";
+import DoPrayerActionButton from "./do-prayer-action-button";
 
 type DoPrayerButtonProps = {
   prayerId: number;

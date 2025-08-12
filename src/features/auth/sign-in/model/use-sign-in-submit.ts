@@ -1,8 +1,8 @@
+import { AppDispatch } from "@app/store";
 import { UseFormSetError } from "react-hook-form";
 import { useDispatch } from "react-redux";
 
-import { AppDispatch } from "../../../../app/store.ts";
-import { signIn } from "../../api/api.ts";
+import { signIn } from "../../api/api";
 
 type AuthData = {
   email: string;
