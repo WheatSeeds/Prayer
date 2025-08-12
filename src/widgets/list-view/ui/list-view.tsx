@@ -1,21 +1,27 @@
-import React, { ComponentType } from "react";
-import { FlatList, FlatListProps, View, ViewStyle } from "react-native";
+import React, { useCallback } from "react";
+import { FlatList, View } from "react-native";
 
-type ListViewProps<T> = {
-  emptyComponent?: React.ReactElement | ComponentType<any> | null;
-  itemSpacing?: number;
-  style?: ViewStyle;
-} & Omit<FlatListProps<T>, "ItemSeparatorComponent" | "ListEmptyComponent">;
+import { ListViewProps } from "../types/types.ts";
 
 export function ListView<T>({
   data,
   renderItem,
-  keyExtractor = (item: any) => item.id.toString(),
+  keyExtractor = (item: any) => item.id?.toString(),
   emptyComponent,
   style,
   itemSpacing = 24,
+  fetchMore,
+  isLoadingMore = false,
+  hasMore = false,
 }: ListViewProps<T>) {
   const isEmpty = !data || data.length === 0;
+
+  const handleEndReached = useCallback(() => {
+    if (!isLoadingMore && hasMore && fetchMore) {
+      fetchMore();
+    }
+  }, [isLoadingMore, hasMore, fetchMore]);
+
   return (
     <FlatList
       showsVerticalScrollIndicator={false}
@@ -32,6 +38,11 @@ export function ListView<T>({
         },
         style,
       ]}
+      onEndReached={handleEndReached}
+      onEndReachedThreshold={0.3}
+      ListFooterComponent={
+        isLoadingMore ? <View style={{ paddingVertical: 16 }} /> : null
+      }
     />
   );
 }
