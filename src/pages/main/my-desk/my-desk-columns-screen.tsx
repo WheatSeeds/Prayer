@@ -10,7 +10,6 @@ import { useScroll } from "@shared/hooks/use-scroll/use-scroll";
 import { CreateButton } from "@widgets/create-button/ui/create-button";
 import { EmptyContent } from "@widgets/empty-content-screen/ui/empty-content-screen";
 import React from "react";
-import { StyleSheet, View } from "react-native";
 const MyDeskScreen = () => {
   const navigation = useMyDeskNavigation();
   const { data } = useGetMyDeskQuery();
@@ -26,7 +25,7 @@ const MyDeskScreen = () => {
   const [deleteColumn] = useDeleteColumnMutation();
 
   return (
-    <View style={styles.container}>
+    <>
       <ColumnList
         data={columns}
         onPress={(id) =>
@@ -57,23 +56,8 @@ const MyDeskScreen = () => {
           <CreateColumnForm refresh={refresh} toggle={toggle} />
         )}
       </CreateButton>
-    </View>
+    </>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    position: "relative",
-  },
-  flatListContent: {
-    flexGrow: 1,
-  },
-  addButton: {
-    position: "absolute",
-    right: 16,
-    bottom: 12,
-  },
-});
 
 export default MyDeskScreen;

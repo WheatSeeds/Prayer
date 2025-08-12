@@ -3,18 +3,23 @@ import MyDeskColumnsScreen from "@pages/main/my-desk/my-desk-columns-screen";
 import { MyDeskPrayerDetailsScreen } from "@pages/main/my-desk/my-desk-prayer-details-screen";
 import MyDeskPrayersScreen from "@pages/main/my-desk/my-desk-prayers-screen";
 import { createStackNavigator } from "@react-navigation/stack";
-import { View } from "react-native";
-
 import {
   mainHeaderStyles,
   secondaryHeaderStyles,
-} from "../../../../utils/header-styles";
+} from "@shared/utils/header-styles.ts";
+import { screenStyles } from "@shared/utils/screen-styles";
+import { View } from "react-native";
+
 import { MyDeskStackParamList } from "../types/types";
 
 const MyDeskStack = createStackNavigator<MyDeskStackParamList>();
 
 export const MyDeskStackScreen = () => (
-  <MyDeskStack.Navigator>
+  <MyDeskStack.Navigator
+    screenOptions={{
+      cardStyle: { ...screenStyles.root },
+    }}
+  >
     <MyDeskStack.Screen
       name="MyDeskColumns"
       component={MyDeskColumnsScreen}

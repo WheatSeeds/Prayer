@@ -15,5 +15,10 @@ export const tabBarOptions: BottomTabNavigationOptions = {
     width: "100%",
     paddingTop: 12,
     height: 81,
+    elevation: 0,
+    shadowColor: "transparent",
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0,
+    shadowRadius: 0,
   } as ViewStyle,
 };

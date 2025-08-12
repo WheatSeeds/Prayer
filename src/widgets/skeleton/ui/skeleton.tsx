@@ -37,7 +37,6 @@ const Skeleton = ({ width, height, borderRadius }: SkeletonProps) => {
 const styles = StyleSheet.create({
   skeleton: {
     backgroundColor: "#E1E9EE",
-    marginVertical: 4,
   },
 });
 
