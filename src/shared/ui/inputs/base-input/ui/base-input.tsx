@@ -1,6 +1,7 @@
 import React, { forwardRef, useState } from "react";
 import { Text, TextInput, TextInputProps, View } from "react-native";
 
+import SvgCheck from "../../../../assets/icons/components/check.tsx";
 import { COLORS } from "../../../../assets/styles/colors.ts";
 import { TYPOGRAPHY } from "../../../../assets/styles/typography.ts";
 import { styles } from "./styles.ts";
@@ -17,6 +18,7 @@ export interface BaseInputProps extends Omit<TextInputProps, "style"> {
   hasErrorIcon?: boolean;
   hasError?: boolean;
   hasSuccess?: boolean;
+  variant?: "border" | "clear";
 }
 
 export const BaseInput = forwardRef<TextInput, BaseInputProps>(
@@ -35,6 +37,7 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
       isLoading,
       hasError,
       hasSuccess,
+      variant = "border",
       ...props
     },
     ref,
@@ -63,7 +66,11 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
         )}
 
         <View
-          style={[styles.inputWrapper, { borderBottomColor: getBorderColor() }]}
+          style={[
+            styles.inputWrapper,
+            styles[variant],
+            { borderBottomColor: getBorderColor() },
+          ]}
         >
           {contentLeft && <View style={styles.contentLeft}>{contentLeft}</View>}
 
@@ -83,17 +90,13 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
             {...props}
           />
 
-          <View style={styles.contentRight}>{contentRight}</View>
+          <View style={styles.contentRight}>
+            {hasSuccess ? <SvgCheck /> : contentRight}
+          </View>
         </View>
 
         {hasCaption && (
-          <Text
-            style={[
-              styles.caption,
-              isError && styles.captionError,
-              isSuccess && styles.captionSuccess,
-            ]}
-          >
+          <Text style={[styles.caption, isError && styles.captionError]}>
             {captionText}
           </Text>
         )}

@@ -1,10 +1,12 @@
+import { StackNavigationOptions } from "@react-navigation/stack";
+
 import { COLORS } from "../assets/styles/colors.ts";
 import { TYPOGRAPHY } from "../assets/styles/typography.ts";
 
 export const mainHeaderStyles = {
   headerTitleStyle: {
     color: COLORS.GRAYSCALE_800,
-    ...TYPOGRAPHY.Headline1_SemiBold_20pt,
+    ...TYPOGRAPHY.Title2_SemiBold_28pt,
   },
   headerStyle: {
     width: "100%" as const,
@@ -15,5 +17,25 @@ export const mainHeaderStyles = {
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0,
     shadowRadius: 0,
+    backgroundColor: COLORS.GRAYSCALE_200,
+  },
+};
+
+export const secondaryHeaderStyles: StackNavigationOptions = {
+  headerTitleStyle: {
+    color: COLORS.GRAYSCALE_800,
+    ...TYPOGRAPHY.Headline1_Semibold_20pt,
+  },
+  headerTitleAlign: "center",
+  headerStyle: {
+    width: "100%" as const,
+    paddingBottom: 24,
+    paddingTop: 12,
+    elevation: 0,
+    shadowColor: "transparent",
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0,
+    shadowRadius: 0,
+    backgroundColor: COLORS.GRAYSCALE_200,
   },
 };

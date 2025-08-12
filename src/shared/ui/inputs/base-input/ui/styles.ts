@@ -1,6 +1,7 @@
 import { StyleSheet } from "react-native";
 
 import { COLORS } from "../../../../assets/styles/colors.ts";
+import { TYPOGRAPHY } from "../../../../assets/styles/typography.ts";
 
 export const styles = StyleSheet.create({
   root: {
@@ -37,7 +38,10 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
   },
-  caption: {},
+  caption: {
+    marginTop: 6,
+    ...TYPOGRAPHY.Body4_Regular_14pt,
+  },
   captionError: {
     color: "#d00",
   },

@@ -12,6 +12,7 @@ import { InputComment } from "./input-comment.tsx";
 
 type InputCommentProps = {
   onSubmit: () => void;
+  isValid: boolean;
 };
 
 export function InputCommentField<T extends FieldValues>({
@@ -20,6 +21,7 @@ export function InputCommentField<T extends FieldValues>({
   rules,
   defaultValue,
   onSubmit,
+  isValid,
   ...props
 }: UseControllerProps<T> & BaseInputProps & InputCommentProps) {
   const {
@@ -40,12 +42,15 @@ export function InputCommentField<T extends FieldValues>({
       onBlur={onBlur}
       errorMessage={error?.message}
       contentRight={
-        <IconButton
-          variant={"primary"}
-          form={"square"}
-          icon={<SvgPaperAirplane />}
-          onPress={() => onSubmit()}
-        />
+        isValid ? (
+          <IconButton
+            style={{ position: "absolute", right: 4 }}
+            variant="primary"
+            form="square"
+            icon={<SvgPaperAirplane />}
+            onPress={onSubmit}
+          />
+        ) : null
       }
     />
   );

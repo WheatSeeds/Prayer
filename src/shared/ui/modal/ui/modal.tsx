@@ -34,9 +34,7 @@ export const UIModal = ({
         <TouchableWithoutFeedback onPress={toggle.onDisableToggle}>
           <View style={styles.modalOverlay}>
             <TouchableWithoutFeedback>
-              <View style={styles.modalBase}>
-                {typeof children === "function" ? children(toggle) : children}
-              </View>
+              {typeof children === "function" ? children(toggle) : children}
             </TouchableWithoutFeedback>
           </View>
         </TouchableWithoutFeedback>

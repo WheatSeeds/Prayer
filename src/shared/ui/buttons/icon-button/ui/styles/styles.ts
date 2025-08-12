@@ -15,8 +15,8 @@ export const iconButtonBackgroundColor = {
   primary_pressed: COLORS.GRAYSCALE_700,
   primary_disabled: COLORS.GRAYSCALE_500,
 
-  secondary_initial: COLORS.GRAYSCALE_300,
-  secondary_loading: COLORS.GRAYSCALE_300,
+  secondary_initial: COLORS.GRAYSCALE_200,
+  secondary_loading: COLORS.GRAYSCALE_200,
   secondary_pressed: COLORS.GRAYSCALE_500,
   secondary_disabled: COLORS.GRAYSCALE_300,
 };
