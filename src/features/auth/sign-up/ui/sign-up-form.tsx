@@ -7,7 +7,8 @@ import { useSignUpForm } from "../model/use-sign-up-form.ts";
 import { useSignUpSubmit } from "../model/use-sign-up-submit.ts";
 
 const SignUpForm = () => {
-  const { control, handleSubmit, setError, formState } = useSignUpForm();
+  const { control, handleSubmit, setError, formState, getFieldState } =
+    useSignUpForm();
   const onSubmit = useSignUpSubmit(setError);
   return (
     <AuthForm
@@ -27,6 +28,9 @@ const SignUpForm = () => {
         placeholder={"Enter your e-mail"}
         name="email"
         control={control}
+        hasSuccess={
+          getFieldState("email").isTouched && !getFieldState("email").error
+        }
       />
       <InputPasswordField
         label={"Password"}
@@ -39,6 +43,10 @@ const SignUpForm = () => {
         placeholder={"Enter your password again"}
         name="confirmPassword"
         control={control}
+        hasSuccess={
+          getFieldState("confirmPassword").isTouched &&
+          !getFieldState("confirmPassword").error
+        }
       />
     </AuthForm>
   );

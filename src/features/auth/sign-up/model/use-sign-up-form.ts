@@ -6,7 +6,7 @@ import { schema } from "./sign-up-schema.ts";
 export const useSignUpForm = () => {
   return useForm({
     resolver: yupResolver(schema),
-    mode: "onSubmit",
+    mode: "onChange",
     defaultValues: {
       name: "",
       email: "",

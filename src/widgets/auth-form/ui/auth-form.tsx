@@ -2,7 +2,7 @@ import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { ReactNode } from "react";
 import React from "react";
-import { Text, View } from "react-native";
+import { ImageBackground, Text, View } from "react-native";
 
 import { COLORS } from "../../../shared/assets/styles/colors.ts";
 import { TYPOGRAPHY } from "../../../shared/assets/styles/typography.ts";
@@ -42,32 +42,42 @@ const AuthForm = ({
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.root}>
-        <Text style={[styles.title, TYPOGRAPHY.Title1_Bold_28pt]}>{title}</Text>
-        {children}
-        <View style={styles.buttons}>
-          <Button
-            text={buttonText}
-            size={"large"}
-            variant={"primary"}
-            onPress={onSubmit}
-            isDisable={!isValid}
-          />
-          <Text
-            style={[
-              TYPOGRAPHY.Body2_Regular_16pt,
-              { color: COLORS.GRAYSCALE_700 },
-            ]}
-          >
-            {isSignUp ? "Already have an account? " : "Don't have an account? "}
-            <Text onPress={handleToggle}>
-              {isSignUp ? "Sign in" : "Sign up"}
-            </Text>
+    <ImageBackground
+      source={require("../../../shared/assets/background/Pattern.png")}
+      resizeMode="repeat"
+      style={{ flex: 1 }}
+    >
+      <View style={styles.container}>
+        <View style={styles.root}>
+          <Text style={[styles.title, TYPOGRAPHY.Title1_Bold_28pt]}>
+            {title}
           </Text>
+          <View style={styles.fields}>{children}</View>
+          <View style={styles.buttons}>
+            <Button
+              text={buttonText}
+              size={"large"}
+              variant={"primary"}
+              onPress={onSubmit}
+              isDisable={!isValid}
+            />
+            <Text
+              style={[
+                TYPOGRAPHY.Body2_Regular_16pt,
+                { color: COLORS.GRAYSCALE_700 },
+              ]}
+            >
+              {isSignUp
+                ? "Already have an account? "
+                : "Don't have an account? "}
+              <Text onPress={handleToggle}>
+                {isSignUp ? "Sign in" : "Sign up"}
+              </Text>
+            </Text>
+          </View>
         </View>
       </View>
-    </View>
+    </ImageBackground>
   );
 };
 
