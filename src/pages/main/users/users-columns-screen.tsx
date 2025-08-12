@@ -4,6 +4,7 @@ import React from "react";
 import { ColumnList } from "../../../entities/column/column-list/column-list.tsx";
 import { useGetColumnsByDeskIdQuery } from "../../../entities/desk/api/api.ts";
 import { useUsersNavigation } from "../../../shared/hooks/navigation/use-users-navigation.ts";
+import { useScroll } from "../../../shared/hooks/use-scroll/use-scroll.ts";
 import { UsersStackParamList } from "../../../shared/lib/routing/main-stack/types/types.ts";
 import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
 
@@ -18,16 +19,15 @@ type Props = {
 
 export const UsersColumnsScreen = ({ route }: Props) => {
   const { deskId } = route.params;
-  const { data } = useGetColumnsByDeskIdQuery({ deskId, limit: 20 });
+  const { data, isLoading, fetchMore, isLoadingMore, hasMore } = useScroll(
+    useGetColumnsByDeskIdQuery,
+    { deskId },
+    10,
+  );
   const navigation = useUsersNavigation();
-
-  if (!data) {
-    return null;
-  }
-
   return (
     <ColumnList
-      data={data.data}
+      data={data}
       onPress={(id) =>
         navigation.navigate("UsersPrayersScreen", { columnId: id })
       }
@@ -38,6 +38,12 @@ export const UsersColumnsScreen = ({ route }: Props) => {
           icon={"search"}
         />
       }
+      isLoading={isLoading}
+      isSwipeable={false}
+      fetchMore={fetchMore}
+      isLoadingMore={isLoadingMore}
+      hasMore={hasMore}
+      renderItem={undefined}
     />
   );
 };

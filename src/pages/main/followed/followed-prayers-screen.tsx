@@ -4,12 +4,12 @@ import { StyleSheet, View } from "react-native";
 import { useGetSubscribedPrayersQuery } from "../../../entities/prayer/api/api.ts";
 import { PrayerList } from "../../../entities/prayer/prayer-list/prayer-list.tsx";
 import { Prayer } from "../../../entities/prayer/types/types.ts";
+import { COLORS } from "../../../shared/assets/styles/colors.ts";
 import { useFollowedNavigation } from "../../../shared/hooks/navigation/use-followed-navigation.ts";
 import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
 
 export const FollowedPrayersScreen = () => {
-  const { data, refetch } = useGetSubscribedPrayersQuery();
-  console.log(data);
+  const { data, isLoading } = useGetSubscribedPrayersQuery();
   const prayers: Prayer[] = Array.isArray(data) ? data : [];
   const navigation = useFollowedNavigation();
 
@@ -27,7 +27,9 @@ export const FollowedPrayersScreen = () => {
             icon={"search"}
           />
         }
-        refetch={refetch}
+        isSwipeable={false}
+        isLoading={isLoading}
+        renderItem={undefined}
       />
     </View>
   );
@@ -37,6 +39,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     position: "relative",
+    backgroundColor: COLORS.GRAYSCALE_200,
   },
   flatListContent: {
     flexGrow: 1,

@@ -21,18 +21,14 @@ type Props = {
 };
 const MyDeskPrayersScreen = ({ route }: Props) => {
   const { columnId } = route.params;
-  const { data, refetch } = useGetPrayersByColumnIdQuery(columnId);
+  const { data, refetch, isLoading } = useGetPrayersByColumnIdQuery(columnId);
   const navigation = useMyDeskNavigation();
   const [deletePrayer] = useDeletePrayerMutation();
-
-  if (!data) {
-    return null;
-  }
-
+  const prayersData = data || [];
   return (
     <View style={styles.container}>
       <PrayerList
-        data={data}
+        data={prayersData}
         onPress={(id) =>
           navigation.navigate("MyDeskPrayerDetailsScreen", { prayerId: id })
         }
@@ -48,6 +44,8 @@ const MyDeskPrayersScreen = ({ route }: Props) => {
           deletePrayer(id);
           refetch();
         }}
+        isLoading={isLoading}
+        renderItem={undefined}
       />
       <CreateButton refresh={refetch} id={columnId}>
         {(toggle, refresh, id) => (

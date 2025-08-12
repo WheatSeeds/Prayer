@@ -1,14 +1,22 @@
 import React from "react";
 
-import { useGetDesksQuery } from "../../../entities/desk/api/api.ts";
-import { DeskList } from "../../../entities/desk/desk-list/desk-list.tsx";
-import { useUsersNavigation } from "../../../shared/hooks/navigation/use-users-navigation.ts";
-import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
+import { useGetDesksQuery } from "../../../entities/desk/api/api";
+import { DeskList } from "../../../entities/desk/desk-list/desk-list";
+import { useUsersNavigation } from "../../../shared/hooks/navigation/use-users-navigation";
+import { useScroll } from "../../../shared/hooks/use-scroll/use-scroll.ts";
+import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen";
 
 export const UsersDesksScreen = () => {
-  const { data } = useGetDesksQuery({ limit: 10 });
-  const desks = data?.data ?? [];
+  const {
+    data: desks,
+    fetchMore,
+    isLoadingMore,
+    hasMore,
+    isLoading,
+  } = useScroll(useGetDesksQuery, {}, 10);
+
   const navigation = useUsersNavigation();
+
   return (
     <DeskList
       data={desks}
@@ -22,6 +30,12 @@ export const UsersDesksScreen = () => {
           icon={"search"}
         />
       }
+      isLoading={isLoading}
+      fetchMore={fetchMore}
+      isLoadingMore={isLoadingMore}
+      hasMore={hasMore}
+      renderItem={undefined}
+      isSwipeable={false}
     />
   );
 };

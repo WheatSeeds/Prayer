@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { useDeleteColumnMutation } from "../../../entities/column/api/api.ts";
 import { ColumnList } from "../../../entities/column/column-list/column-list.tsx";
@@ -8,31 +8,33 @@ import {
   useGetMyDeskQuery,
 } from "../../../entities/desk/api/api.ts";
 import { CreateColumnForm } from "../../../features/column/create-column/ui/create-column-form.tsx";
-import { COLORS } from "../../../shared/assets/styles/colors.ts";
 import { useMyDeskNavigation } from "../../../shared/hooks/navigation/use-my-desk-navigation.ts";
+import { useScroll } from "../../../shared/hooks/use-scroll/use-scroll.ts";
 import { CreateButton } from "../../../widgets/create-button/ui/create-button.tsx";
 import { EmptyContent } from "../../../widgets/empty-content-screen/ui/empty-content-screen.tsx";
 const MyDeskScreen = () => {
   const navigation = useMyDeskNavigation();
   const { data } = useGetMyDeskQuery();
-  const deskId = data?.id;
-  const { data: columns, refetch } = useGetColumnsByDeskIdQuery({
-    deskId: deskId!,
-    limit: 10,
-  });
+  const deskId = data?.id || 1;
+  const {
+    data: columns,
+    isLoading,
+    fetchMore,
+    isLoadingMore,
+    hasMore,
+    refetch,
+  } = useScroll(useGetColumnsByDeskIdQuery, { deskId }, 20);
   const [deleteColumn] = useDeleteColumnMutation();
 
-  if (!deskId || !columns) {
-    return <Text>Temp no skelet</Text>;
-  }
   return (
     <View style={styles.container}>
       <ColumnList
-        data={columns.data}
+        data={columns}
         onPress={(id) =>
-          navigation.navigate("MyDeskPrayersScreen", { columnId: id })
+          navigation.navigate("MyDeskPrayersScreen", {
+            columnId: id,
+          })
         }
-        isLoading={true}
         emptyComponent={
           <EmptyContent
             text={"You haven't created any column."}
@@ -45,6 +47,11 @@ const MyDeskScreen = () => {
           deleteColumn(id);
           refetch();
         }}
+        isLoading={isLoading}
+        fetchMore={fetchMore}
+        isLoadingMore={isLoadingMore}
+        hasMore={hasMore}
+        renderItem={undefined}
       />
       <CreateButton refresh={refetch}>
         {(toggle, refresh) => (
@@ -59,7 +66,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     position: "relative",
-    backgroundColor: COLORS.GRAYSCALE_100,
   },
   flatListContent: {
     flexGrow: 1,

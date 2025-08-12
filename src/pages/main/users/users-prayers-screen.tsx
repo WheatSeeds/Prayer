@@ -19,27 +19,26 @@ type Props = {
 
 export const UsersPrayersScreen = ({ route }: Props) => {
   const { columnId } = route.params;
-  const { data } = useGetPrayersByColumnIdQuery(columnId);
+  const { data, isLoading } = useGetPrayersByColumnIdQuery(columnId);
   const navigation = useUsersNavigation();
-
-  if (!data) {
-    return null;
-  }
-
+  const prayersData = data || [];
   return (
     <View style={styles.container}>
       <PrayerList
-        data={data}
+        data={prayersData}
+        isLoading={isLoading}
         onPress={(id) =>
           navigation.navigate("UsersPrayerDetailsScreen", { prayerId: id })
         }
         emptyComponent={
           <EmptyContent
-            text={"You haven't created any prayer."}
-            showArrow={true}
+            text={"The user has not created any prayers yet"}
+            showArrow={false}
             icon={"search"}
           />
         }
+        renderItem={undefined}
+        isSwipeable={false}
       />
     </View>
   );
