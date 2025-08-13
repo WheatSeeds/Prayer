@@ -28,9 +28,10 @@ const MyDeskScreen = () => {
     <>
       <ColumnList
         data={columns}
-        onPress={(id) =>
+        onPress={(id, title) =>
           navigation.navigate("MyDeskPrayersScreen", {
             columnId: id,
+            headerTitle: title,
           })
         }
         emptyComponent={

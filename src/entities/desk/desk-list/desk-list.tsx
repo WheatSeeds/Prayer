@@ -25,7 +25,10 @@ export const DeskList = ({
       data={data}
       keyExtractor={(item) => item.id.toString()}
       renderItem={({ item }) => (
-        <DeskCard name={item.name} onPress={() => onPress(item.id)} />
+        <DeskCard
+          name={item.name}
+          onPress={() => onPress(item.id, `${item.name}'s desk`)}
+        />
       )}
       emptyComponent={
         isLoading || data?.length === 0 ? (

@@ -19,8 +19,11 @@ export const UsersDesksScreen = () => {
   return (
     <DeskList
       data={desks}
-      onPress={(id) =>
-        navigation.navigate("UsersColumnsScreen", { deskId: id })
+      onPress={(id, title) =>
+        navigation.navigate("UsersColumnsScreen", {
+          deskId: id,
+          headerTitle: title,
+        })
       }
       emptyComponent={
         <EmptyContent

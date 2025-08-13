@@ -26,8 +26,11 @@ export const UsersPrayersScreen = ({ route }: Props) => {
       <PrayerList
         data={prayersData}
         isLoading={isLoading}
-        onPress={(id) =>
-          navigation.navigate("UsersPrayerDetailsScreen", { prayerId: id })
+        onPress={(id, title) =>
+          navigation.navigate("UsersPrayerDetailsScreen", {
+            prayerId: id,
+            headerTitle: title,
+          })
         }
         emptyComponent={
           <EmptyContent

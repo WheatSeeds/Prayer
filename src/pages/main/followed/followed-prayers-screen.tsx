@@ -16,8 +16,11 @@ export const FollowedPrayersScreen = () => {
     <View style={styles.container}>
       <PrayerList
         data={prayers}
-        onPress={(id) =>
-          navigation.navigate("FollowedPrayerDetailsScreen", { prayerId: id })
+        onPress={(id, title) =>
+          navigation.navigate("FollowedPrayerDetailsScreen", {
+            prayerId: id,
+            headerTitle: title,
+          })
         }
         emptyComponent={
           <EmptyContent

@@ -2,8 +2,12 @@ import { LogoutButton } from "@features/auth/log-out/ui/logout-button";
 import { FollowedPrayerDetailsScreen } from "@pages/main/followed/followed-prayer-details-screen";
 import { FollowedPrayersScreen } from "@pages/main/followed/followed-prayers-screen";
 import { createStackNavigator } from "@react-navigation/stack";
-import { mainHeaderStyles } from "@shared/utils/header-styles.ts";
+import {
+  mainHeaderStyles,
+  secondaryHeaderStyles,
+} from "@shared/utils/header-styles.ts";
 import { screenStyles } from "@shared/utils/screen-styles.ts";
+import { View } from "react-native";
 
 import { FollowedStackParamList } from "../types/types";
 
@@ -27,7 +31,11 @@ export const FollowedStackScreen = () => (
     <FollowedStack.Screen
       name="FollowedPrayerDetailsScreen"
       component={FollowedPrayerDetailsScreen}
-      options={{ title: "Desk Details" }}
+      options={({ route }) => ({
+        title: `${route.params.headerTitle}`,
+        ...secondaryHeaderStyles,
+        headerRight: () => <View style={{ width: 40 }} />,
+      })}
     />
   </FollowedStack.Navigator>
 );

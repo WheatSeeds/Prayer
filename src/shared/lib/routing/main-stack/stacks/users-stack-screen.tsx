@@ -4,8 +4,12 @@ import { UsersDesksScreen } from "@pages/main/users/users-desks-screen";
 import { UsersPrayerDetailsScreen } from "@pages/main/users/users-prayer-details-screen";
 import { UsersPrayersScreen } from "@pages/main/users/users-prayers-screen";
 import { createStackNavigator } from "@react-navigation/stack";
-import { mainHeaderStyles } from "@shared/utils/header-styles.ts";
+import {
+  mainHeaderStyles,
+  secondaryHeaderStyles,
+} from "@shared/utils/header-styles.ts";
 import { screenStyles } from "@shared/utils/screen-styles.ts";
+import { View } from "react-native";
 
 import { UsersStackParamList } from "../types/types";
 
@@ -29,17 +33,29 @@ export const UsersStackScreen = () => (
     <UsersStack.Screen
       name="UsersColumnsScreen"
       component={UsersColumnsScreen}
-      options={{ headerTitleAlign: "center" }}
+      options={({ route }) => ({
+        title: `${route.params.headerTitle}`,
+        ...secondaryHeaderStyles,
+        headerRight: () => <View style={{ width: 40 }} />,
+      })}
     />
     <UsersStack.Screen
       name="UsersPrayersScreen"
       component={UsersPrayersScreen}
-      options={{ title: "Desk Details" }}
+      options={({ route }) => ({
+        title: `${route.params.headerTitle}`,
+        ...secondaryHeaderStyles,
+        headerRight: () => <View style={{ width: 40 }} />,
+      })}
     />
     <UsersStack.Screen
       name="UsersPrayerDetailsScreen"
       component={UsersPrayerDetailsScreen}
-      options={{ title: "Desk Details" }}
+      options={({ route }) => ({
+        title: `${route.params.headerTitle}`,
+        ...secondaryHeaderStyles,
+        headerRight: () => <View style={{ width: 40 }} />,
+      })}
     />
   </UsersStack.Navigator>
 );

@@ -33,7 +33,7 @@ export const MyDeskStackScreen = () => (
       name="MyDeskPrayersScreen"
       component={MyDeskPrayersScreen}
       options={({ route }) => ({
-        title: `Column ${route.params.columnId}`,
+        title: `${route.params.headerTitle}`,
         ...secondaryHeaderStyles,
         headerRight: () => <View style={{ width: 40 }} />,
       })}
@@ -41,11 +41,11 @@ export const MyDeskStackScreen = () => (
     <MyDeskStack.Screen
       name="MyDeskPrayerDetailsScreen"
       component={MyDeskPrayerDetailsScreen}
-      options={{
-        title: "Desk Details",
+      options={({ route }) => ({
+        title: `${route.params.headerTitle}`,
         ...secondaryHeaderStyles,
         headerRight: () => <View style={{ width: 40 }} />,
-      }}
+      })}
     />
   </MyDeskStack.Navigator>
 );

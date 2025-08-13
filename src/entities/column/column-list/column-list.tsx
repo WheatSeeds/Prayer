@@ -33,10 +33,16 @@ export const ColumnList = ({
             onDelete={() => onSwipe(item.id)}
             buttonVariant="secondary"
           >
-            <DeskCard name={item.title} onPress={() => onPress(item.id)} />
+            <DeskCard
+              name={item.title}
+              onPress={() => onPress(item.id, item.title)}
+            />
           </SwipeToDelete>
         ) : (
-          <DeskCard name={item.title} onPress={() => onPress(item.id)} />
+          <DeskCard
+            name={item.title}
+            onPress={() => onPress(item.id, item.title)}
+          />
         );
       }}
       emptyComponent={

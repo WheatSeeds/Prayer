@@ -27,8 +27,11 @@ export const UsersColumnsScreen = ({ route }: Props) => {
   return (
     <ColumnList
       data={data}
-      onPress={(id) =>
-        navigation.navigate("UsersPrayersScreen", { columnId: id })
+      onPress={(id, title) =>
+        navigation.navigate("UsersPrayersScreen", {
+          columnId: id,
+          headerTitle: title,
+        })
       }
       emptyComponent={
         <EmptyContent

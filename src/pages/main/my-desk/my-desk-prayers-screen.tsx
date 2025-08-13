@@ -28,8 +28,11 @@ const MyDeskPrayersScreen = ({ route }: Props) => {
     <View style={styles.container}>
       <PrayerList
         data={prayersData}
-        onPress={(id) =>
-          navigation.navigate("MyDeskPrayerDetailsScreen", { prayerId: id })
+        onPress={(id, title) =>
+          navigation.navigate("MyDeskPrayerDetailsScreen", {
+            prayerId: id,
+            headerTitle: title,
+          })
         }
         emptyComponent={
           <EmptyContent

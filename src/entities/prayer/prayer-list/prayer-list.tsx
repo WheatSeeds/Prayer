@@ -29,10 +29,16 @@ export const PrayerList = ({
             onDelete={() => onSwipe(item.id)}
             buttonVariant="secondary"
           >
-            <PrayerCard prayerId={item.id} onPress={() => onPress(item.id)} />
+            <PrayerCard
+              prayerId={item.id}
+              onPress={() => onPress(item.id, item.title)}
+            />
           </SwipeToDelete>
         ) : (
-          <PrayerCard prayerId={item.id} onPress={() => onPress(item.id)} />
+          <PrayerCard
+            prayerId={item.id}
+            onPress={() => onPress(item.id, item.title)}
+          />
         );
       }}
       emptyComponent={

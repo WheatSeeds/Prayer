@@ -11,7 +11,7 @@ export type ListViewProps<T> = {
 } & Omit<FlatListProps<T>, "ItemSeparatorComponent" | "ListEmptyComponent">;
 
 export type SwipeableListProps = {
-  onPress: (id: number) => void;
+  onPress: (id: number, name?: string) => void;
   isSwipeable: boolean;
   onSwipe?: (id: number) => void;
   isLoading?: boolean;
