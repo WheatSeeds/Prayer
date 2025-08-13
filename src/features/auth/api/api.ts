@@ -1,10 +1,9 @@
+import { API_URL } from "@env";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
 import { AuthSignInDto, AuthSignUpDto, User } from "../types/types";
 import { removeToken, setToken } from "./auth-token";
-
-const API_URL = "https://internship-prayer.purrweb.net";
 
 export const signIn = createAsyncThunk<User, AuthSignInDto>(
   "auth/signIn",

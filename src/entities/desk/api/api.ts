@@ -1,3 +1,4 @@
+import { API_URL } from "@env";
 import { getToken } from "@features/auth/api/auth-token";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
@@ -7,7 +8,7 @@ import { Desk, DeskListResponse } from "../types/types";
 export const desksApi = createApi({
   reducerPath: "desksApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "https://internship-prayer.purrweb.net",
+    baseUrl: API_URL,
     prepareHeaders: async (headers) => {
       const token = await getToken();
       if (token) {

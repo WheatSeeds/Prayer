@@ -10,5 +10,6 @@
       "@pages/*": ["pages/*"],
       "@widgets/*": ["widgets/*"]
     }
-  }
+  },
+  "include": ["src", "env.d.ts"]
 }

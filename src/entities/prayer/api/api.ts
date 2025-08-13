@@ -1,3 +1,4 @@
+import { API_URL } from "@env";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
@@ -6,7 +7,7 @@ import { Prayer } from "../types/types";
 export const prayersApi = createApi({
   reducerPath: "prayersApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "https://internship-prayer.purrweb.net",
+    baseUrl: API_URL,
     prepareHeaders: async (headers) => {
       const token = await AsyncStorage.getItem("token");
       if (token) headers.set("Authorization", `Bearer ${token}`);
