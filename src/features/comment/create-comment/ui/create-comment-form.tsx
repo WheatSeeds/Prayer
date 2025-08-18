@@ -8,7 +8,8 @@ type Props = {
   prayerId: number;
 };
 export const CreateCommentForm = ({ refetch, prayerId }: Props) => {
-  const { control, handleSubmit, setError, formState } = useCreateCommentForm();
+  const { control, handleSubmit, setError, formState, reset } =
+    useCreateCommentForm();
   const onSubmit = useCreateCommentSubmit(setError, prayerId);
 
   return (
@@ -19,6 +20,7 @@ export const CreateCommentForm = ({ refetch, prayerId }: Props) => {
       onSubmit={handleSubmit(async (data) => {
         await onSubmit(data);
         refetch();
+        reset();
       })}
       isValid={formState.isValid}
     />
