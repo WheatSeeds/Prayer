@@ -14,7 +14,8 @@ export const styles = StyleSheet.create({
   content: {
     gap: 20,
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: "flex-start",
     width: 295,
+    overflow: "hidden",
   },
 });

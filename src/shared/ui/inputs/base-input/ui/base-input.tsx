@@ -1,9 +1,9 @@
+import { COLORS } from "@shared/assets/styles/colors.ts";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography.ts";
 import React, { forwardRef, useState } from "react";
 import { Text, TextInput, TextInputProps, View } from "react-native";
 
 import SvgCheck from "../../../../assets/icons/components/check";
-import { COLORS } from "../../../../assets/styles/colors";
-import { TYPOGRAPHY } from "../../../../assets/styles/typography";
 import { styles } from "./styles";
 
 export interface BaseInputProps extends Omit<TextInputProps, "style"> {
@@ -85,6 +85,7 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
             editable={editable && !isLoading}
             onChangeText={onChangeText}
             placeholder={placeholder}
+            placeholderTextColor={COLORS.GRAYSCALE_600}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             {...props}
