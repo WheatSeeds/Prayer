@@ -1,5 +1,5 @@
-import { COLORS } from "@shared/assets/styles/colors.ts";
-import { TYPOGRAPHY } from "@shared/assets/styles/typography.ts";
+import { COLORS } from "@shared/assets/styles/colors";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({

@@ -3,7 +3,7 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { COLORS } from "@shared/assets/styles/colors";
 import { TYPOGRAPHY } from "@shared/assets/styles/typography";
 import { Button } from "@shared/ui/buttons/button/ui/button";
-import KeyboardWrapper from "@widgets/keyboard-wrapper/ui/keyboard-wrapper.tsx";
+import KeyboardWrapper from "@widgets/keyboard-wrapper/ui/keyboard-wrapper";
 import type { ReactNode } from "react";
 import React from "react";
 import { ImageBackground, Text, View } from "react-native";

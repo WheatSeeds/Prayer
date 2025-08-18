@@ -1,5 +1,5 @@
-import { COLORS } from "@shared/assets/styles/colors.ts";
-import { TYPOGRAPHY } from "@shared/assets/styles/typography.ts";
+import { COLORS } from "@shared/assets/styles/colors";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography";
 import React, { forwardRef, useState } from "react";
 import { Text, TextInput, TextInputProps, View } from "react-native";
 

@@ -1,5 +1,5 @@
 import { CreateCommentForm } from "@features/comment/create-comment/ui/create-comment-form";
-import SkeletonGrid from "@widgets/skeleton/skeleton-grid/ui/skeleton-grid.tsx";
+import SkeletonGrid from "@widgets/skeleton/skeleton-grid/ui/skeleton-grid";
 import React from "react";
 import { FlatList, SafeAreaView, Text } from "react-native";
 

@@ -7,8 +7,8 @@ import { createStackNavigator } from "@react-navigation/stack";
 import {
   mainHeaderStyles,
   secondaryHeaderStyles,
-} from "@shared/utils/header-styles.ts";
-import { screenStyles } from "@shared/utils/screen-styles.ts";
+} from "@shared/utils/header-styles";
+import { screenStyles } from "@shared/utils/screen-styles";
 import { View } from "react-native";
 
 import { UsersStackParamList } from "../types/types";
