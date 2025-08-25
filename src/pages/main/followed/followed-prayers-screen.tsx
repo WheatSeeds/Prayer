@@ -1,6 +1,5 @@
 import { useGetSubscribedPrayersQuery } from "@entities/prayer/api/api";
 import { PrayerList } from "@entities/prayer/prayer-list/prayer-list";
-import { Prayer } from "@entities/prayer/types/types";
 import { COLORS } from "@shared/assets/styles/colors";
 import { useFollowedNavigation } from "@shared/hooks/navigation/use-followed-navigation";
 import { EmptyContent } from "@widgets/empty-content-screen/ui/empty-content-screen";
@@ -9,13 +8,12 @@ import { StyleSheet, View } from "react-native";
 
 export const FollowedPrayersScreen = () => {
   const { data, isLoading } = useGetSubscribedPrayersQuery();
-  const prayers: Prayer[] = Array.isArray(data) ? data : [];
   const navigation = useFollowedNavigation();
 
   return (
     <View style={styles.container}>
       <PrayerList
-        data={prayers}
+        data={data}
         onPress={(id, title) =>
           navigation.navigate("FollowedPrayerDetailsScreen", {
             prayerId: id,
