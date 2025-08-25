@@ -20,7 +20,11 @@ const initialState: AuthState = {
 const authSlice = createSlice({
   name: "auth",
   initialState,
-  reducers: {},
+  reducers: {
+    restoreSession: (state) => {
+      state.isAuthenticated = true;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(signIn.pending, (state) => {
@@ -57,3 +61,4 @@ const authSlice = createSlice({
 });
 
 export default authSlice.reducer;
+export const { restoreSession } = authSlice.actions;
