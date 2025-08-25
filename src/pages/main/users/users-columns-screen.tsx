@@ -45,7 +45,6 @@ export const UsersColumnsScreen = ({ route }: Props) => {
       fetchMore={fetchMore}
       isLoadingMore={isLoadingMore}
       hasMore={hasMore}
-      renderItem={undefined}
     />
   );
 };

@@ -39,7 +39,6 @@ export const UsersPrayersScreen = ({ route }: Props) => {
             icon={"search"}
           />
         }
-        renderItem={undefined}
         isSwipeable={false}
       />
     </View>

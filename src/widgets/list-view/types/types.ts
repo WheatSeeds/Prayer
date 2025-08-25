@@ -8,7 +8,11 @@ export type ListViewProps<T> = {
   fetchMore?: () => void | Promise<void>;
   isLoadingMore?: boolean;
   hasMore?: boolean;
-} & Omit<FlatListProps<T>, "ItemSeparatorComponent" | "ListEmptyComponent">;
+  renderItem?: FlatListProps<T>["renderItem"];
+} & Omit<
+  Partial<FlatListProps<T>>,
+  "ItemSeparatorComponent" | "ListEmptyComponent"
+>;
 
 export type SwipeableListProps = {
   onPress: (id: number, name?: string) => void;

@@ -47,7 +47,6 @@ const MyDeskPrayersScreen = ({ route }: Props) => {
           refetch();
         }}
         isLoading={isLoading}
-        renderItem={undefined}
       />
       <CreateButton refresh={refetch} id={columnId}>
         {(toggle, refresh, id) => (

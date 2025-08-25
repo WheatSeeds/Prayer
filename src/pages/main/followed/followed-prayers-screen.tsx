@@ -31,7 +31,6 @@ export const FollowedPrayersScreen = () => {
         }
         isSwipeable={false}
         isLoading={isLoading}
-        renderItem={undefined}
       />
     </View>
   );

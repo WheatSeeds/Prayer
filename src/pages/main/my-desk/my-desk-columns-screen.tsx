@@ -50,7 +50,6 @@ const MyDeskScreen = () => {
         fetchMore={fetchMore}
         isLoadingMore={isLoadingMore}
         hasMore={hasMore}
-        renderItem={undefined}
       />
       <CreateButton refresh={refetch}>
         {(toggle, refresh) => (
