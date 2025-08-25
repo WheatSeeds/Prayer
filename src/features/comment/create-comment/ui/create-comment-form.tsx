@@ -8,9 +8,8 @@ type Props = {
   prayerId: number;
 };
 export const CreateCommentForm = ({ refetch, prayerId }: Props) => {
-  const { control, handleSubmit, setError, formState, reset } =
-    useCreateCommentForm();
-  const onSubmit = useCreateCommentSubmit(setError, prayerId);
+  const { control, handleSubmit, formState, reset } = useCreateCommentForm();
+  const onSubmit = useCreateCommentSubmit(prayerId);
 
   return (
     <InputCommentField

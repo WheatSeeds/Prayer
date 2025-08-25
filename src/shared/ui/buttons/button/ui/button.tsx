@@ -1,10 +1,10 @@
 import SvgLoadingMediumDark from "@shared/assets/icons/components/loading-medium-dark";
 import SvgLoadingMediumWhite from "@shared/assets/icons/components/loading-medium-white";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography.ts";
 import RotatingLoader from "@widgets/loader/roating-loader";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { TYPOGRAPHY } from "../../../../assets/styles/typography";
 import { ButtonProps } from "../types/types";
 import { getButtonStyles } from "./styles/get-button-styles";
 import { buttonStyles } from "./styles/styles";

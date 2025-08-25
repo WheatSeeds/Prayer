@@ -8,8 +8,8 @@ type Props = {
   toggle: { onDisableToggle: () => void };
 };
 export const CreateColumnForm = ({ refresh, toggle }: Props) => {
-  const { control, handleSubmit, setError, formState } = useCreateColumnForm();
-  const onSubmit = useCreateColumnSubmit(setError);
+  const { control, handleSubmit, formState } = useCreateColumnForm();
+  const onSubmit = useCreateColumnSubmit();
 
   return (
     <CreateFormModal

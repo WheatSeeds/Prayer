@@ -1,15 +1,10 @@
 import { useCreatePrayerInColumnMutation } from "@entities/column/api/api";
-import { UseFormSetError } from "react-hook-form";
-
 type PrayerData = {
   title: string;
   description: string;
 };
 
-export const useCreatePrayerSubmit = (
-  setError: UseFormSetError<PrayerData>,
-  id: number,
-) => {
+export const useCreatePrayerSubmit = (id: number) => {
   const [createPrayer] = useCreatePrayerInColumnMutation();
 
   return async (data: { title: string }) => {

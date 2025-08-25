@@ -12,8 +12,8 @@ type Props = {
 };
 
 export const CreatePrayerForm = ({ refresh, columnId, toggle }: Props) => {
-  const { control, handleSubmit, setError, formState } = useCreatePrayerForm();
-  const onSubmit = useCreatePrayerSubmit(setError, columnId);
+  const { control, handleSubmit, formState } = useCreatePrayerForm();
+  const onSubmit = useCreatePrayerSubmit(columnId);
   return (
     <CreateFormModal
       text={"New Prayer"}
