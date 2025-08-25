@@ -1,7 +1,13 @@
 import { CreateCommentForm } from "@features/comment/create-comment/ui/create-comment-form";
 import SkeletonGrid from "@widgets/skeleton/skeleton-grid/ui/skeleton-grid";
 import React from "react";
-import { FlatList, SafeAreaView, Text } from "react-native";
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  SafeAreaView,
+  Text,
+} from "react-native";
 
 import { useGetPrayerCommentsQuery } from "../../../comments/api/api";
 import CommentBlock from "../../../comments/comment/ui/comment";
@@ -55,7 +61,12 @@ const PrayerDetailsScreen = ({ prayerId }: Props) => {
         }
         contentContainerStyle={styles.contentContainer}
       />
-      <CreateCommentForm prayerId={prayerId} refetch={refetchComments} />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={0}
+      >
+        <CreateCommentForm prayerId={prayerId} refetch={refetchComments} />
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

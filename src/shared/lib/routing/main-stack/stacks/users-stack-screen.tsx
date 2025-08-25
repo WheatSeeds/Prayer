@@ -55,6 +55,7 @@ export const UsersStackScreen = () => (
         title: `${route.params.headerTitle}`,
         ...secondaryHeaderStyles,
         headerRight: () => <View style={{ width: 40 }} />,
+        tabBarStyle: { display: "none" },
       })}
     />
   </UsersStack.Navigator>
