@@ -1,4 +1,5 @@
 import { COLORS } from "@shared/assets/styles/colors";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography.ts";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -27,10 +28,18 @@ export const styles = StyleSheet.create({
   title: {
     alignSelf: "flex-start",
     marginBottom: 24,
+    ...TYPOGRAPHY.Title1_Bold_28pt,
   },
   buttons: {
     flexDirection: "column",
     alignItems: "center",
     gap: 12,
+  },
+  background: {
+    flex: 1,
+  },
+  bottomText: {
+    ...TYPOGRAPHY.Body2_Regular_16pt,
+    color: COLORS.GRAYSCALE_700,
   },
 });

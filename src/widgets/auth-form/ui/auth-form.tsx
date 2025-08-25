@@ -1,7 +1,5 @@
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { COLORS } from "@shared/assets/styles/colors";
-import { TYPOGRAPHY } from "@shared/assets/styles/typography";
 import { Button } from "@shared/ui/buttons/button/ui/button";
 import KeyboardWrapper from "@widgets/keyboard-wrapper/ui/keyboard-wrapper";
 import type { ReactNode } from "react";
@@ -29,6 +27,7 @@ const AuthForm = ({
   buttonText,
   children,
   onSubmit,
+  isLoading = false,
   isValid = false,
 }: FormProps) => {
   type AuthNav = NativeStackNavigationProp<AuthStackParamList>;
@@ -47,13 +46,11 @@ const AuthForm = ({
       <ImageBackground
         source={require("@shared/assets/background/Pattern.png")}
         resizeMode="repeat"
-        style={{ flex: 1 }}
+        style={styles.background}
       >
         <View style={styles.container}>
           <View style={styles.root}>
-            <Text style={[styles.title, TYPOGRAPHY.Title1_Bold_28pt]}>
-              {title}
-            </Text>
+            <Text style={[styles.title]}>{title}</Text>
             <View style={styles.fields}>{children}</View>
             <View style={styles.buttons}>
               <Button
@@ -61,14 +58,10 @@ const AuthForm = ({
                 size={"large"}
                 variant={"primary"}
                 onPress={onSubmit}
+                isLoading={isLoading}
                 isDisable={!isValid}
               />
-              <Text
-                style={[
-                  TYPOGRAPHY.Body2_Regular_16pt,
-                  { color: COLORS.GRAYSCALE_700 },
-                ]}
-              >
+              <Text style={styles.bottomText}>
                 {isSignUp
                   ? "Already have an account? "
                   : "Don't have an account? "}

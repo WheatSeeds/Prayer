@@ -1,7 +1,9 @@
+import { RootState } from "@app/store.ts";
 import { InputDefaultField } from "@shared/ui/inputs/input-default/ui/input-default-field";
 import { InputPasswordField } from "@shared/ui/inputs/input-password/input-password-field";
 import AuthForm from "@widgets/auth-form/ui/auth-form";
 import React from "react";
+import { useSelector } from "react-redux";
 
 import { useSignUpForm } from "../model/use-sign-up-form";
 import { useSignUpSubmit } from "../model/use-sign-up-submit";
@@ -10,12 +12,14 @@ const SignUpForm = () => {
   const { control, handleSubmit, setError, formState, getFieldState } =
     useSignUpForm();
   const onSubmit = useSignUpSubmit(setError);
+  const isLoading = useSelector((state: RootState) => state.auth.isLoading);
   return (
     <AuthForm
       title={"Registration"}
       buttonText={"Register"}
       onSubmit={handleSubmit(onSubmit)}
       isValid={formState.isValid}
+      isLoading={isLoading}
     >
       <InputDefaultField
         label={"Name"}
