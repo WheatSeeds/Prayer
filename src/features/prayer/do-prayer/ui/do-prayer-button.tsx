@@ -27,7 +27,7 @@ const DoPrayerButton = ({
       return;
     }
     try {
-      await doPrayer(prayerId);
+      await doPrayer(prayerId).unwrap();
       refetch();
     } catch {
       setShowWarningModal(true);

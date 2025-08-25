@@ -21,12 +21,16 @@ export const SubscribeButton = ({ prayerId }: SubscribeButtonProps) => {
   const [unsubscribePrayer] = useUnsubscribePrayerMutation();
 
   const handleToggle = async () => {
-    if (isFollowing) {
-      await unsubscribePrayer(prayerId);
-    } else {
-      await subscribePrayer(prayerId);
+    try {
+      if (isFollowing) {
+        await unsubscribePrayer(prayerId).unwrap();
+      } else {
+        await subscribePrayer(prayerId).unwrap();
+      }
+      await refetch();
+    } catch (error) {
+      console.error(error);
     }
-    refetch();
   };
 
   return (

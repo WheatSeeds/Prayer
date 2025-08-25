@@ -8,6 +8,10 @@ export const useCreateCommentSubmit = (prayerId: number) => {
   const [createPrayerComment] = useCreatePrayerCommentMutation();
 
   return async (data: FormData) => {
-    await createPrayerComment({ prayerId, data });
+    try {
+      await createPrayerComment({ prayerId, data }).unwrap();
+    } catch (error) {
+      console.error(error);
+    }
   };
 };

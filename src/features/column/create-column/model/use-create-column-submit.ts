@@ -8,6 +8,10 @@ export const useCreateColumnSubmit = () => {
   const [createColumn] = useCreateColumnMutation();
 
   return async (data: ColumnData) => {
-    await createColumn(data);
+    try {
+      await createColumn(data).unwrap();
+    } catch (error) {
+      console.error(error);
+    }
   };
 };
