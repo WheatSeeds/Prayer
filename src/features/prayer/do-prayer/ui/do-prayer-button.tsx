@@ -3,7 +3,7 @@ import { UIModal } from "@shared/ui/modal/ui/modal";
 import { canDoPrayer } from "@shared/utils/can-do-prayer";
 import React, { useState } from "react";
 
-import PrayerError from "../prayer-error";
+import PrayerError from "../prayer-error/prayer-error.tsx";
 import DoPrayerActionButton from "./do-prayer-action-button";
 
 type DoPrayerButtonProps = {

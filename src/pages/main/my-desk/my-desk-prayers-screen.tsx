@@ -8,7 +8,9 @@ import { MyDeskStackParamList } from "@shared/lib/routing/main-stack/types/types
 import { CreateButton } from "@widgets/create-button/ui/create-button";
 import { EmptyContent } from "@widgets/empty-content-screen/ui/empty-content-screen";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
+
+import { styles } from "./styles/styles";
 
 type MyDeskPrayersScreenRouteProp = RouteProp<
   MyDeskStackParamList,
@@ -56,18 +58,4 @@ const MyDeskPrayersScreen = ({ route }: Props) => {
     </View>
   );
 };
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    position: "relative",
-  },
-  flatListContent: {
-    flexGrow: 1,
-  },
-  addButton: {
-    position: "absolute",
-    right: 16,
-    bottom: 12,
-  },
-});
 export default MyDeskPrayersScreen;

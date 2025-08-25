@@ -1,13 +1,8 @@
 import React from "react";
-import {
-  Modal,
-  StyleSheet,
-  TouchableWithoutFeedback,
-  View,
-} from "react-native";
+import { Modal, TouchableWithoutFeedback, View } from "react-native";
 
-import { COLORS } from "../../../assets/styles/colors";
 import { useToggle, UseToggleProps } from "../../../hooks/use-toggle";
+import { styles } from "./styles";
 
 type ModalProps = {
   children?: React.ReactNode | ((toggle: UseToggleProps) => React.ReactNode);
@@ -42,24 +37,3 @@ export const UIModal = ({
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalInner: {
-    width: "100%",
-  },
-  modalBase: {
-    width: 343,
-    height: 259,
-    backgroundColor: COLORS.GRAYSCALE_100,
-    borderRadius: 28,
-    justifyContent: "center",
-    paddingHorizontal: 24,
-    gap: 20,
-  },
-});
