@@ -1,10 +1,10 @@
-import { useDeleteColumnMutation } from "@entities/column/api/api";
 import { ColumnList } from "@entities/column/column-list/column-list";
 import {
   useGetColumnsByDeskIdQuery,
   useGetMyDeskQuery,
 } from "@entities/desk/api/api";
 import { CreateColumnForm } from "@features/column/create-column/ui/create-column-form";
+import { useDeleteColumn } from "@features/column/delete-column/use-delete-column.ts";
 import { useMyDeskNavigation } from "@shared/hooks/navigation/use-my-desk-navigation";
 import { useScroll } from "@shared/hooks/use-scroll/use-scroll";
 import { CreateButton } from "@widgets/create-button/ui/create-button";
@@ -22,7 +22,6 @@ const MyDeskScreen = () => {
     hasMore,
     refetch,
   } = useScroll(useGetColumnsByDeskIdQuery, { deskId }, 20);
-  const [deleteColumn] = useDeleteColumnMutation();
 
   return (
     <>
@@ -42,10 +41,7 @@ const MyDeskScreen = () => {
           />
         }
         isSwipeable={true}
-        onSwipe={(id) => {
-          deleteColumn(id);
-          refetch();
-        }}
+        onSwipe={useDeleteColumn(refetch)}
         isLoading={isLoading}
         fetchMore={fetchMore}
         isLoadingMore={isLoadingMore}

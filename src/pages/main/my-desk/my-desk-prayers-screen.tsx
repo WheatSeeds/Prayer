@@ -1,7 +1,7 @@
 import { useGetPrayersByColumnIdQuery } from "@entities/column/api/api";
-import { useDeletePrayerMutation } from "@entities/prayer/api/api";
 import { PrayerList } from "@entities/prayer/prayer-list/prayer-list";
 import { CreatePrayerForm } from "@features/prayer/create-prayer/ui/create-prayer-form";
+import { useDeletePrayer } from "@features/prayer/delete-prayer/use-delete-prayer.ts";
 import { RouteProp } from "@react-navigation/native";
 import { useMyDeskNavigation } from "@shared/hooks/navigation/use-my-desk-navigation";
 import { MyDeskStackParamList } from "@shared/lib/routing/main-stack/types/types";
@@ -24,7 +24,6 @@ const MyDeskPrayersScreen = ({ route }: Props) => {
   const { columnId } = route.params;
   const { data, refetch, isLoading } = useGetPrayersByColumnIdQuery(columnId);
   const navigation = useMyDeskNavigation();
-  const [deletePrayer] = useDeletePrayerMutation();
   const prayersData = data || [];
   return (
     <View style={styles.container}>
@@ -44,10 +43,7 @@ const MyDeskPrayersScreen = ({ route }: Props) => {
           />
         }
         isSwipeable={true}
-        onSwipe={(id) => {
-          deletePrayer(id);
-          refetch();
-        }}
+        onSwipe={useDeletePrayer(refetch)}
         isLoading={isLoading}
       />
       <CreateButton refresh={refetch} id={columnId}>
