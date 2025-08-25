@@ -2,7 +2,6 @@ import { useCreateColumnMutation } from "@entities/column/api/api";
 
 type ColumnData = {
   title: string;
-  deskId: number;
 };
 
 export const useCreateColumnSubmit = () => {

@@ -18,5 +18,4 @@ export type ColumnsResponse = {
 
 export interface CreateColumnDto {
   title: string;
-  description: string;
 }
