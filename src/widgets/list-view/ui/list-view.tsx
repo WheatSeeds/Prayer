@@ -2,6 +2,7 @@ import React, { useCallback } from "react";
 import { FlatList, View } from "react-native";
 
 import { ListViewProps } from "../types/types";
+import { styles } from "./styles/styles";
 
 export function ListView<T>({
   data,
@@ -31,17 +32,14 @@ export function ListView<T>({
       ListEmptyComponent={emptyComponent}
       ItemSeparatorComponent={() => <View style={{ height: itemSpacing }} />}
       contentContainerStyle={[
-        {
-          flexGrow: 1,
-          alignItems: !isEmpty ? "center" : undefined,
-          paddingVertical: !isEmpty ? 24 : 0,
-        },
+        styles.contentContainer,
+        !isEmpty && styles.contentContainerNonEmpty,
         style,
       ]}
       onEndReached={handleEndReached}
       onEndReachedThreshold={0.3}
       ListFooterComponent={
-        isLoadingMore ? <View style={{ paddingVertical: 16 }} /> : null
+        isLoadingMore ? <View style={styles.footer} /> : null
       }
     />
   );

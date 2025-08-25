@@ -1,4 +1,3 @@
-import { TYPOGRAPHY } from "@shared/assets/styles/typography";
 import { Button } from "@shared/ui/buttons/button/ui/button";
 import React, { ReactNode } from "react";
 import { Text, View } from "react-native";
@@ -20,9 +19,7 @@ const CreateFormModal = ({
 }: MessageModalProps) => {
   return (
     <View style={styles.root}>
-      <Text style={{ ...TYPOGRAPHY.Title2_SemiBold_28pt, marginBottom: 8 }}>
-        {text}
-      </Text>
+      <Text style={styles.text}>{text}</Text>
       <View style={styles.content}>
         {children}
         <Button

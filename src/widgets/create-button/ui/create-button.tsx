@@ -2,6 +2,8 @@ import SvgPlus from "@shared/assets/icons/components/plus";
 import { IconButton } from "@shared/ui/buttons/icon-button/ui/icon-button";
 import { UIModal } from "@shared/ui/modal/ui/modal";
 import React, { ReactNode } from "react";
+
+import { styles } from "./styles/styles";
 type Toggle = {
   onEnableToggle: () => void;
   onDisableToggle: () => void;
@@ -16,7 +18,7 @@ export const CreateButton = ({ refresh, id, children }: Props) => {
     <UIModal
       trigger={(toggle) => (
         <IconButton
-          style={{ position: "absolute", right: 16, bottom: 12 }}
+          style={styles.icon}
           variant={"primary"}
           form={"circle"}
           icon={<SvgPlus />}

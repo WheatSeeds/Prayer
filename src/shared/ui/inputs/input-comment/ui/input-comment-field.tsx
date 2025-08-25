@@ -9,6 +9,7 @@ import {
 import { IconButton } from "../../../buttons/icon-button/ui/icon-button";
 import { BaseInputProps } from "../../base-input/ui/base-input";
 import { InputComment } from "./input-comment";
+import { styles } from "./styles/styles";
 
 type InputCommentProps = {
   onSubmit: () => void;
@@ -44,7 +45,7 @@ export function InputCommentField<T extends FieldValues>({
       contentRight={
         isValid ? (
           <IconButton
-            style={{ position: "absolute", right: 4 }}
+            style={styles.icon}
             variant="primary"
             form="square"
             icon={<SvgPaperAirplane />}

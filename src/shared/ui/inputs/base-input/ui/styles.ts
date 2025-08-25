@@ -9,6 +9,7 @@ export const styles = StyleSheet.create({
   label: {
     color: COLORS.GRAYSCALE_700,
     height: 22,
+    ...TYPOGRAPHY.Headline4_SemiBold_16pt,
   },
   inputWrapper: {
     flexDirection: "row",
@@ -28,6 +29,7 @@ export const styles = StyleSheet.create({
   input: {
     flex: 1,
     color: COLORS.GRAYSCALE_800,
+    ...TYPOGRAPHY.Body2_Regular_16pt,
   },
   contentLeft: {
     marginRight: 8,

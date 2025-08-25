@@ -1,4 +1,3 @@
-import { TYPOGRAPHY } from "@shared/assets/styles/typography";
 import React from "react";
 import { Text, TouchableOpacity } from "react-native";
 
@@ -12,7 +11,7 @@ type DeskCardProps = {
 const DeskCard = ({ name, onPress }: DeskCardProps) => {
   return (
     <TouchableOpacity style={styles.container} onPress={onPress}>
-      <Text style={[styles.content, TYPOGRAPHY.Headline1_SemiBold_20pt]}>
+      <Text style={[styles.content]}>
         {name}
         {"’s desk"}
       </Text>

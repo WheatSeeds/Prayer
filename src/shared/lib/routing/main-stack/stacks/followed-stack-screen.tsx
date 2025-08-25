@@ -3,6 +3,7 @@ import { FollowedPrayerDetailsScreen } from "@pages/main/followed/followed-praye
 import { FollowedPrayersScreen } from "@pages/main/followed/followed-prayers-screen";
 import { createStackNavigator } from "@react-navigation/stack";
 import {
+  headerStyles,
   mainHeaderStyles,
   secondaryHeaderStyles,
 } from "@shared/utils/header-styles";
@@ -34,7 +35,7 @@ export const FollowedStackScreen = () => (
       options={({ route }) => ({
         title: `${route.params.headerTitle}`,
         ...secondaryHeaderStyles,
-        headerRight: () => <View style={{ width: 40 }} />,
+        headerRight: () => <View style={headerStyles.rightContent} />,
       })}
     />
   </FollowedStack.Navigator>

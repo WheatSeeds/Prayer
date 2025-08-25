@@ -1,4 +1,3 @@
-import { TYPOGRAPHY } from "@shared/assets/styles/typography";
 import { formatDate } from "@shared/utils/format-date";
 import React from "react";
 import { Text, View } from "react-native";
@@ -26,8 +25,8 @@ export const PrayerStatsGrid = ({ prayerData }: Props) => {
     <View style={styles.gridContainer}>
       {gridData.map((item) => (
         <View key={item.id} style={styles.block}>
-          <Text style={TYPOGRAPHY.Headline3_Regular_18pt}>{item.label}</Text>
-          <Text style={TYPOGRAPHY.Headline1_SemiBold_20pt}>{item.value}</Text>
+          <Text style={styles.title}>{item.label}</Text>
+          <Text style={styles.text}>{item.value}</Text>
         </View>
       ))}
     </View>

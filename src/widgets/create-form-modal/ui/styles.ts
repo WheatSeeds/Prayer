@@ -1,4 +1,5 @@
 import { COLORS } from "@shared/assets/styles/colors";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography.ts";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -17,5 +18,9 @@ export const styles = StyleSheet.create({
     alignItems: "flex-start",
     width: 295,
     overflow: "hidden",
+  },
+  text: {
+    ...TYPOGRAPHY.Title2_SemiBold_28pt,
+    marginBottom: 8,
   },
 });
