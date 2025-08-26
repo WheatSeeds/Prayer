@@ -1,4 +1,4 @@
-import { useDeletePrayerMutation } from "@entities/prayer/api/api";
+import { useDeletePrayerMutation } from "@entities/column/api/api";
 
 export const useDeletePrayer = (refetch: () => void) => {
   const [deletePrayer] = useDeletePrayerMutation();

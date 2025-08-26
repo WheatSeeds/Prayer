@@ -1,12 +1,11 @@
-import { useDeleteColumnMutation } from "@entities/column/api/api";
+import { useDeleteColumnMutation } from "@entities/desk/api/api";
 
-export const useDeleteColumn = (refetch: () => void) => {
+export const useDeleteColumn = () => {
   const [deleteColumn] = useDeleteColumnMutation();
 
   return async (id: number) => {
     try {
       await deleteColumn(id).unwrap();
-      refetch();
     } catch (error) {
       console.error("Упс", error);
     }

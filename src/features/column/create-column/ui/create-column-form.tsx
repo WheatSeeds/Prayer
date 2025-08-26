@@ -4,10 +4,9 @@ import CreateFormModal from "@widgets/create-form-modal/ui/create-form-modal";
 import { useCreateColumnForm } from "../model/use-create-column-form";
 import { useCreateColumnSubmit } from "../model/use-create-column-submit";
 type Props = {
-  refresh: () => void;
   toggle: { onDisableToggle: () => void };
 };
-export const CreateColumnForm = ({ refresh, toggle }: Props) => {
+export const CreateColumnForm = ({ toggle }: Props) => {
   const { control, handleSubmit, formState } = useCreateColumnForm();
   const onSubmit = useCreateColumnSubmit();
 
@@ -17,7 +16,6 @@ export const CreateColumnForm = ({ refresh, toggle }: Props) => {
       isDisable={!formState.isValid}
       onSubmit={async () => {
         await handleSubmit(onSubmit)();
-        refresh();
         toggle.onDisableToggle();
       }}
     >

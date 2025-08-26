@@ -14,6 +14,7 @@ export const commentsApi = createApi({
       return headers;
     },
   }),
+  tagTypes: ["Comments"],
   endpoints: (builder) => ({
     getPrayerComments: builder.query<
       CommentListResponse,
@@ -28,6 +29,9 @@ export const commentsApi = createApi({
           method: "GET",
         };
       },
+      providesTags: (result, error, { prayerId }) => [
+        { type: "Comments", id: prayerId },
+      ],
     }),
 
     createPrayerComment: builder.mutation<
@@ -39,6 +43,9 @@ export const commentsApi = createApi({
         method: "POST",
         body: data,
       }),
+      invalidatesTags: (result, error, { prayerId }) => [
+        { type: "Comments", id: prayerId },
+      ],
     }),
   }),
 });

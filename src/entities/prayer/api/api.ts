@@ -14,49 +14,67 @@ export const prayersApi = createApi({
       return headers;
     },
   }),
+  tagTypes: ["Prayers", "SubscribedPrayers"],
   endpoints: (builder) => ({
     getSubscribedPrayers: builder.query<Prayer[], void>({
       query: () => "/subscribed-prayers",
+      providesTags: (result) =>
+        result
+          ? [{ type: "SubscribedPrayers", id: "LIST" }]
+          : [{ type: "SubscribedPrayers", id: "LIST" }],
     }),
 
     getPrayerById: builder.query<Prayer, number>({
       query: (prayerId) => `/prayers/${prayerId}`,
+      providesTags: (result, error, prayerId) => [
+        { type: "Prayers", id: prayerId },
+      ],
     }),
+
     subscribePrayer: builder.mutation<Prayer, number>({
       query: (prayerId) => ({
         url: `/prayers/${prayerId}/subscribe`,
         method: "POST",
       }),
+      invalidatesTags: [{ type: "SubscribedPrayers", id: "LIST" }],
     }),
+
     unsubscribePrayer: builder.mutation<Prayer, number>({
       query: (prayerId) => ({
         url: `/prayers/${prayerId}/subscribe`,
         method: "DELETE",
       }),
+      invalidatesTags: [{ type: "SubscribedPrayers", id: "LIST" }],
     }),
+
     completePrayer: builder.mutation<Prayer, number>({
       query: (prayerId) => ({
         url: `/prayers/${prayerId}/complete`,
         method: "POST",
       }),
+      invalidatesTags: (result, error, prayerId) => [
+        { type: "Prayers", id: prayerId },
+      ],
     }),
+
     uncompletePrayer: builder.mutation<Prayer, number>({
       query: (prayerId) => ({
         url: `/prayers/${prayerId}/complete`,
         method: "DELETE",
       }),
+      invalidatesTags: (result, error, prayerId) => [
+        { type: "Prayers", id: prayerId },
+      ],
     }),
+
     doPrayer: builder.mutation<Prayer, number>({
       query: (prayerId) => ({
         url: `/prayers/${prayerId}/do`,
         method: "POST",
       }),
-    }),
-    deletePrayer: builder.mutation<Prayer, number>({
-      query: (prayerId) => ({
-        url: `/prayers/${prayerId}`,
-        method: "DELETE",
-      }),
+      invalidatesTags: (result, error, prayerId) => [
+        { type: "Prayers", id: prayerId },
+      ],
     }),
   }),
 });
@@ -69,5 +87,4 @@ export const {
   useCompletePrayerMutation,
   useUncompletePrayerMutation,
   useDoPrayerMutation,
-  useDeletePrayerMutation,
 } = prayersApi;

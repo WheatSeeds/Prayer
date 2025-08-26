@@ -6,12 +6,11 @@ import { useCreatePrayerForm } from "../model/use-create-prayer-form";
 import { useCreatePrayerSubmit } from "../model/use-create-prayer-submit";
 
 type Props = {
-  refresh: () => void;
   columnId: number;
   toggle: { onDisableToggle: () => void };
 };
 
-export const CreatePrayerForm = ({ refresh, columnId, toggle }: Props) => {
+export const CreatePrayerForm = ({ columnId, toggle }: Props) => {
   const { control, handleSubmit, formState } = useCreatePrayerForm();
   const onSubmit = useCreatePrayerSubmit(columnId);
   return (
@@ -20,7 +19,6 @@ export const CreatePrayerForm = ({ refresh, columnId, toggle }: Props) => {
       isDisable={!formState.isValid}
       onSubmit={async () => {
         await handleSubmit(onSubmit)();
-        refresh();
         toggle.onDisableToggle();
       }}
     >

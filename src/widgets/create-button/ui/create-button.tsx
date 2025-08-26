@@ -11,9 +11,9 @@ type Toggle = {
 type Props = {
   refresh: () => void;
   id?: number;
-  children: (toggle: Toggle, refresh: () => void, id?: number) => ReactNode;
+  children: (toggle: Toggle, id?: number) => ReactNode;
 };
-export const CreateButton = ({ refresh, id, children }: Props) => {
+export const CreateButton = ({ id, children }: Props) => {
   return (
     <UIModal
       trigger={(toggle) => (
@@ -26,7 +26,7 @@ export const CreateButton = ({ refresh, id, children }: Props) => {
         />
       )}
     >
-      {(toggle) => children(toggle, refresh, id)}
+      {(toggle) => children(toggle, id)}
     </UIModal>
   );
 };

@@ -8,15 +8,10 @@ import DoPrayerActionButton from "./do-prayer-action-button";
 
 type DoPrayerButtonProps = {
   prayerId: number;
-  refetch: () => void;
   lastPrayerTime: string;
 };
 
-const DoPrayerButton = ({
-  prayerId,
-  refetch,
-  lastPrayerTime,
-}: DoPrayerButtonProps) => {
+const DoPrayerButton = ({ prayerId, lastPrayerTime }: DoPrayerButtonProps) => {
   const [showWarningModal, setShowWarningModal] = useState(false);
   const [doPrayer] = useDoPrayerMutation();
   const allowedToPray = canDoPrayer(lastPrayerTime);
@@ -28,7 +23,6 @@ const DoPrayerButton = ({
     }
     try {
       await doPrayer(prayerId).unwrap();
-      refetch();
     } catch {
       setShowWarningModal(true);
     }

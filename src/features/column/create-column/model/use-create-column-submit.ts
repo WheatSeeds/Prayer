@@ -1,4 +1,4 @@
-import { useCreateColumnMutation } from "@entities/column/api/api";
+import { useCreateColumnMutation } from "@entities/desk/api/api";
 
 type ColumnData = {
   title: string;

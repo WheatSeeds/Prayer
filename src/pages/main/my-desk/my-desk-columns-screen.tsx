@@ -20,7 +20,6 @@ const MyDeskScreen = () => {
     fetchMore,
     isLoadingMore,
     hasMore,
-    refetch,
   } = useScroll(useGetColumnsByDeskIdQuery, { deskId }, 20);
 
   return (
@@ -41,16 +40,14 @@ const MyDeskScreen = () => {
           />
         }
         isSwipeable={true}
-        onSwipe={useDeleteColumn(refetch)}
+        onSwipe={useDeleteColumn()}
         isLoading={isLoading}
         fetchMore={fetchMore}
         isLoadingMore={isLoadingMore}
         hasMore={hasMore}
       />
-      <CreateButton refresh={refetch}>
-        {(toggle, refresh) => (
-          <CreateColumnForm refresh={refresh} toggle={toggle} />
-        )}
+      <CreateButton>
+        {(toggle) => <CreateColumnForm toggle={toggle} />}
       </CreateButton>
     </>
   );

@@ -11,13 +11,17 @@ export const useCreatePrayerSubmit = (id: number) => {
   return async (data: { title: string }) => {
     const fullData: PrayerData = {
       ...data,
-      description: "",
+      description: " ",
     };
 
     try {
-      await createPrayer({ columnId: id, data: fullData }).unwrap();
+      const response = await createPrayer({
+        columnId: id,
+        data: fullData,
+      }).unwrap();
+      console.log(response);
     } catch (error) {
-      console.error(error);
+      console.error(error, fullData, id);
     }
   };
 };

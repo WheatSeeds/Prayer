@@ -12,7 +12,7 @@ type SubscribeButtonProps = {
 };
 
 export const SubscribeButton = ({ prayerId }: SubscribeButtonProps) => {
-  const { data, isLoading, refetch } = useGetSubscribedPrayersQuery();
+  const { data, isLoading } = useGetSubscribedPrayersQuery();
 
   const subscribedPrayerIds = data?.map((prayer) => String(prayer.id));
   const isFollowing = subscribedPrayerIds?.includes(String(prayerId));
@@ -27,7 +27,6 @@ export const SubscribeButton = ({ prayerId }: SubscribeButtonProps) => {
       } else {
         await subscribePrayer(prayerId).unwrap();
       }
-      await refetch();
     } catch (error) {
       console.error(error);
     }

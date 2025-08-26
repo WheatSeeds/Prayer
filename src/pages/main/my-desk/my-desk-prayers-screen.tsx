@@ -46,10 +46,8 @@ const MyDeskPrayersScreen = ({ route }: Props) => {
         onSwipe={useDeletePrayer(refetch)}
         isLoading={isLoading}
       />
-      <CreateButton refresh={refetch} id={columnId}>
-        {(toggle, refresh, id) => (
-          <CreatePrayerForm refresh={refresh} columnId={id!} toggle={toggle} />
-        )}
+      <CreateButton id={columnId}>
+        {(toggle, id) => <CreatePrayerForm columnId={id!} toggle={toggle} />}
       </CreateButton>
     </View>
   );

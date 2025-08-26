@@ -22,13 +22,11 @@ type Props = {
 };
 
 const PrayerDetailsScreen = ({ prayerId }: Props) => {
-  const {
-    data: prayerData,
-    refetch: refetchPrayer,
-    isLoading,
-  } = useGetPrayerByIdQuery(prayerId);
-  const { data: commentsData, refetch: refetchComments } =
-    useGetPrayerCommentsQuery({ prayerId, limit: 20 });
+  const { data: prayerData, isLoading } = useGetPrayerByIdQuery(prayerId);
+  const { data: commentsData } = useGetPrayerCommentsQuery({
+    prayerId,
+    limit: 20,
+  });
 
   if (!prayerData) return null;
   const comments: Comment[] = commentsData?.data ?? [];
@@ -47,7 +45,6 @@ const PrayerDetailsScreen = ({ prayerId }: Props) => {
             )}
             <PrayerActions
               prayerId={prayerId}
-              refetch={refetchPrayer}
               lastPrayerTime={
                 prayerData.lastPrayerEvent?.createdAt ??
                 new Date().toISOString()
@@ -65,7 +62,7 @@ const PrayerDetailsScreen = ({ prayerId }: Props) => {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         keyboardVerticalOffset={0}
       >
-        <CreateCommentForm prayerId={prayerId} refetch={refetchComments} />
+        <CreateCommentForm prayerId={prayerId} />
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
