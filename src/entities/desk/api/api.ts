@@ -2,7 +2,11 @@ import { API_URL } from "@env";
 import { getToken } from "@features/auth/api/auth-token";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { ColumnsResponse } from "../../column/types/types";
+import {
+  Column,
+  ColumnsResponse,
+  CreateColumnDto,
+} from "../../column/types/types";
 import { Desk, DeskListResponse } from "../types/types";
 
 export const desksApi = createApi({
@@ -11,12 +15,11 @@ export const desksApi = createApi({
     baseUrl: API_URL,
     prepareHeaders: async (headers) => {
       const token = await getToken();
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
+      if (token) headers.set("Authorization", `Bearer ${token}`);
       return headers;
     },
   }),
+  tagTypes: ["Desks", "Columns"],
   endpoints: (builder) => ({
     getColumnsByDeskId: builder.query<
       ColumnsResponse,
@@ -26,12 +29,30 @@ export const desksApi = createApi({
         const params = new URLSearchParams({ limit: String(limit) });
         if (afterCursor) params.append("afterCursor", afterCursor);
 
-        return {
-          url: `/desks/${deskId}/columns?${params.toString()}`,
-          method: "GET",
-        };
+        return `/desks/${deskId}/columns?${params.toString()}`;
       },
+      providesTags: (result, error, { deskId }) => [
+        { type: "Columns", id: deskId },
+      ],
     }),
+
+    createColumn: builder.mutation<Column, CreateColumnDto>({
+      query: (body) => ({
+        url: "/columns",
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: ["Columns"],
+    }),
+
+    deleteColumn: builder.mutation<void, number>({
+      query: (columnId) => ({
+        url: `/columns/${columnId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Columns"],
+    }),
+
     getDesks: builder.query<
       DeskListResponse,
       { limit: number; afterCursor?: string }
@@ -40,23 +61,22 @@ export const desksApi = createApi({
         const params = new URLSearchParams({ limit: String(limit) });
         if (afterCursor) params.append("afterCursor", afterCursor);
 
-        return {
-          url: `/desks?${params.toString()}`,
-          method: "GET",
-        };
+        return `/desks?${params.toString()}`;
       },
+      providesTags: ["Desks"],
     }),
+
     getMyDesk: builder.query<Desk, void>({
-      query: () => ({
-        url: "/desks/my",
-        method: "GET",
-      }),
+      query: () => "/desks/my",
+      providesTags: ["Desks"],
     }),
   }),
 });
 
 export const {
   useGetColumnsByDeskIdQuery,
+  useCreateColumnMutation,
+  useDeleteColumnMutation,
   useGetMyDeskQuery,
   useGetDesksQuery,
 } = desksApi;

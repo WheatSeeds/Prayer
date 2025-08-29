@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet } from "react-native";
+import { Animated } from "react-native";
+
+import { styles } from "./styles/styles";
 
 type SkeletonProps = {
   width?: number;
@@ -33,11 +35,5 @@ const Skeleton = ({ width, height, borderRadius }: SkeletonProps) => {
     />
   );
 };
-
-const styles = StyleSheet.create({
-  skeleton: {
-    backgroundColor: "#E1E9EE",
-  },
-});
 
 export default Skeleton;

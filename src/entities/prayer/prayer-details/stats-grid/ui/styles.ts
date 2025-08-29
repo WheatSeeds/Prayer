@@ -1,4 +1,5 @@
 import { COLORS } from "@shared/assets/styles/colors";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography.ts";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -17,5 +18,11 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 28,
+  },
+  title: {
+    ...TYPOGRAPHY.Headline3_Regular_18pt,
+  },
+  text: {
+    ...TYPOGRAPHY.Headline1_SemiBold_20pt,
   },
 });

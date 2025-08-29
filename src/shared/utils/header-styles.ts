@@ -1,4 +1,5 @@
 import { StackNavigationOptions } from "@react-navigation/stack";
+import { StyleSheet } from "react-native";
 
 import { COLORS } from "../assets/styles/colors";
 import { TYPOGRAPHY } from "../assets/styles/typography";
@@ -39,3 +40,9 @@ export const secondaryHeaderStyles: StackNavigationOptions = {
     backgroundColor: COLORS.GRAYSCALE_200,
   },
 };
+
+export const headerStyles = StyleSheet.create({
+  rightContent: {
+    width: 40,
+  },
+});

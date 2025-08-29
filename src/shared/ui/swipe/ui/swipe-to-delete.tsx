@@ -2,7 +2,7 @@ import React from "react";
 import { View } from "react-native";
 import { Swipeable } from "react-native-gesture-handler";
 
-import DeleteButton from "../../buttons/delete-button/delete-button";
+import DeleteButton from "../../buttons/delete-button/ui/delete-button.tsx";
 
 type SwipeToDeleteProps = {
   children: React.ReactNode;

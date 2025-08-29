@@ -5,6 +5,7 @@ import { UsersPrayerDetailsScreen } from "@pages/main/users/users-prayer-details
 import { UsersPrayersScreen } from "@pages/main/users/users-prayers-screen";
 import { createStackNavigator } from "@react-navigation/stack";
 import {
+  headerStyles,
   mainHeaderStyles,
   secondaryHeaderStyles,
 } from "@shared/utils/header-styles";
@@ -36,7 +37,7 @@ export const UsersStackScreen = () => (
       options={({ route }) => ({
         title: `${route.params.headerTitle}`,
         ...secondaryHeaderStyles,
-        headerRight: () => <View style={{ width: 40 }} />,
+        headerRight: () => <View style={headerStyles.rightContent} />,
       })}
     />
     <UsersStack.Screen
@@ -45,7 +46,7 @@ export const UsersStackScreen = () => (
       options={({ route }) => ({
         title: `${route.params.headerTitle}`,
         ...secondaryHeaderStyles,
-        headerRight: () => <View style={{ width: 40 }} />,
+        headerRight: () => <View style={headerStyles.rightContent} />,
       })}
     />
     <UsersStack.Screen
@@ -54,7 +55,8 @@ export const UsersStackScreen = () => (
       options={({ route }) => ({
         title: `${route.params.headerTitle}`,
         ...secondaryHeaderStyles,
-        headerRight: () => <View style={{ width: 40 }} />,
+        headerRight: () => <View style={headerStyles.rightContent} />,
+        tabBarStyle: { display: "none" },
       })}
     />
   </UsersStack.Navigator>

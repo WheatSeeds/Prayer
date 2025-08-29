@@ -4,6 +4,7 @@ import { MyDeskPrayerDetailsScreen } from "@pages/main/my-desk/my-desk-prayer-de
 import MyDeskPrayersScreen from "@pages/main/my-desk/my-desk-prayers-screen";
 import { createStackNavigator } from "@react-navigation/stack";
 import {
+  headerStyles,
   mainHeaderStyles,
   secondaryHeaderStyles,
 } from "@shared/utils/header-styles";
@@ -35,7 +36,7 @@ export const MyDeskStackScreen = () => (
       options={({ route }) => ({
         title: `${route.params.headerTitle}`,
         ...secondaryHeaderStyles,
-        headerRight: () => <View style={{ width: 40 }} />,
+        headerRight: () => <View style={headerStyles.rightContent} />,
       })}
     />
     <MyDeskStack.Screen
@@ -44,7 +45,7 @@ export const MyDeskStackScreen = () => (
       options={({ route }) => ({
         title: `${route.params.headerTitle}`,
         ...secondaryHeaderStyles,
-        headerRight: () => <View style={{ width: 40 }} />,
+        headerRight: () => <View style={headerStyles.rightContent} />,
       })}
     />
   </MyDeskStack.Navigator>

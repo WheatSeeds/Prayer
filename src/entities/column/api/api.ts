@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 import { CreatePrayerDto, Prayer } from "../../prayer/types/types";
-import { Column, CreateColumnDto } from "../types/types";
+import { Column } from "../types/types";
 
 export const columnsApi = createApi({
   reducerPath: "columnsApi",
@@ -15,28 +15,27 @@ export const columnsApi = createApi({
       return headers;
     },
   }),
+  tagTypes: ["Columns", "Prayers"],
   endpoints: (builder) => ({
     getColumnById: builder.query<Column, number>({
       query: (columnId) => `/columns/${columnId}`,
-    }),
-
-    deleteColumn: builder.mutation<void, number>({
-      query: (columnId) => ({
-        url: `/columns/${columnId}`,
-        method: "DELETE",
-      }),
-    }),
-
-    createColumn: builder.mutation<Column, CreateColumnDto>({
-      query: (body) => ({
-        url: "/columns",
-        method: "POST",
-        body,
-      }),
+      providesTags: (result, error, columnId) => [
+        { type: "Columns", id: columnId },
+      ],
     }),
 
     getPrayersByColumnId: builder.query<Prayer[], number>({
       query: (columnId) => `/columns/${columnId}/prayers`,
+      providesTags: (result, error, columnId) =>
+        result
+          ? [
+              ...result.map((prayer) => ({
+                type: "Prayers" as const,
+                id: prayer.id,
+              })),
+              { type: "Columns", id: columnId },
+            ]
+          : [{ type: "Columns", id: columnId }],
     }),
 
     createPrayerInColumn: builder.mutation<
@@ -48,14 +47,20 @@ export const columnsApi = createApi({
         method: "POST",
         body: data,
       }),
+      invalidatesTags: (result, error, { columnId }) => [
+        { type: "Columns", id: columnId },
+      ],
+    }),
+    deletePrayer: builder.mutation<Prayer, number>({
+      query: (prayerId) => ({ url: `/prayers/${prayerId}`, method: "DELETE" }),
+      invalidatesTags: ["Prayers"],
     }),
   }),
 });
 
 export const {
   useGetColumnByIdQuery,
-  useDeleteColumnMutation,
-  useCreateColumnMutation,
   useGetPrayersByColumnIdQuery,
   useCreatePrayerInColumnMutation,
+  useDeletePrayerMutation,
 } = columnsApi;

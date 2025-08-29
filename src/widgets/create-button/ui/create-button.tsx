@@ -2,6 +2,8 @@ import SvgPlus from "@shared/assets/icons/components/plus";
 import { IconButton } from "@shared/ui/buttons/icon-button/ui/icon-button";
 import { UIModal } from "@shared/ui/modal/ui/modal";
 import React, { ReactNode } from "react";
+
+import { styles } from "./styles/styles";
 type Toggle = {
   onEnableToggle: () => void;
   onDisableToggle: () => void;
@@ -9,14 +11,14 @@ type Toggle = {
 type Props = {
   refresh: () => void;
   id?: number;
-  children: (toggle: Toggle, refresh: () => void, id?: number) => ReactNode;
+  children: (toggle: Toggle, id?: number) => ReactNode;
 };
-export const CreateButton = ({ refresh, id, children }: Props) => {
+export const CreateButton = ({ id, children }: Props) => {
   return (
     <UIModal
       trigger={(toggle) => (
         <IconButton
-          style={{ position: "absolute", right: 16, bottom: 12 }}
+          style={styles.icon}
           variant={"primary"}
           form={"circle"}
           icon={<SvgPlus />}
@@ -24,7 +26,7 @@ export const CreateButton = ({ refresh, id, children }: Props) => {
         />
       )}
     >
-      {(toggle) => children(toggle, refresh, id)}
+      {(toggle) => children(toggle, id)}
     </UIModal>
   );
 };

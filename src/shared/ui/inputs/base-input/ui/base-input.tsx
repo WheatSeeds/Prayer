@@ -1,5 +1,4 @@
 import { COLORS } from "@shared/assets/styles/colors";
-import { TYPOGRAPHY } from "@shared/assets/styles/typography";
 import React, { forwardRef, useState } from "react";
 import { Text, TextInput, TextInputProps, View } from "react-native";
 
@@ -59,11 +58,7 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
 
     return (
       <View style={styles.root}>
-        {label && (
-          <Text style={[styles.label, TYPOGRAPHY.Headline4_SemiBold_16pt]}>
-            {label}
-          </Text>
-        )}
+        {label && <Text style={[styles.label]}>{label}</Text>}
 
         <View
           style={[
@@ -76,11 +71,7 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
 
           <TextInput
             ref={ref}
-            style={[
-              styles.input,
-              TYPOGRAPHY.Body2_Regular_16pt,
-              { color: getBorderColor() },
-            ]}
+            style={[styles.input, { color: getBorderColor() }]}
             value={value}
             editable={editable && !isLoading}
             onChangeText={onChangeText}

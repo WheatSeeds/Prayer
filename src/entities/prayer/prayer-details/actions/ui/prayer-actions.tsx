@@ -7,18 +7,13 @@ import { styles } from "./styles";
 
 type Props = {
   prayerId: number;
-  refetch: () => void;
   lastPrayerTime: string;
 };
 
-export const PrayerActions = ({ prayerId, refetch, lastPrayerTime }: Props) => {
+export const PrayerActions = ({ prayerId, lastPrayerTime }: Props) => {
   return (
     <View style={styles.buttonContainer}>
-      <DoPrayerButton
-        prayerId={prayerId}
-        refetch={refetch}
-        lastPrayerTime={lastPrayerTime}
-      />
+      <DoPrayerButton prayerId={prayerId} lastPrayerTime={lastPrayerTime} />
       <SubscribeButton prayerId={prayerId} />
     </View>
   );

@@ -12,7 +12,7 @@ type SubscribeButtonProps = {
 };
 
 export const SubscribeButton = ({ prayerId }: SubscribeButtonProps) => {
-  const { data, isLoading, refetch } = useGetSubscribedPrayersQuery();
+  const { data, isLoading } = useGetSubscribedPrayersQuery();
 
   const subscribedPrayerIds = data?.map((prayer) => String(prayer.id));
   const isFollowing = subscribedPrayerIds?.includes(String(prayerId));
@@ -21,12 +21,15 @@ export const SubscribeButton = ({ prayerId }: SubscribeButtonProps) => {
   const [unsubscribePrayer] = useUnsubscribePrayerMutation();
 
   const handleToggle = async () => {
-    if (isFollowing) {
-      await unsubscribePrayer(prayerId);
-    } else {
-      await subscribePrayer(prayerId);
+    try {
+      if (isFollowing) {
+        await unsubscribePrayer(prayerId).unwrap();
+      } else {
+        await subscribePrayer(prayerId).unwrap();
+      }
+    } catch (error) {
+      console.error(error);
     }
-    refetch();
   };
 
   return (

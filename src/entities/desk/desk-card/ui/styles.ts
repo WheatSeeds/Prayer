@@ -1,4 +1,5 @@
 import { COLORS } from "@shared/assets/styles/colors";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography.ts";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -13,5 +14,6 @@ export const styles = StyleSheet.create({
   content: {
     color: COLORS.GRAYSCALE_800,
     marginLeft: 24,
+    ...TYPOGRAPHY.Headline1_SemiBold_20pt,
   },
 });

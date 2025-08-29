@@ -5,7 +5,9 @@ import { useUsersNavigation } from "@shared/hooks/navigation/use-users-navigatio
 import { UsersStackParamList } from "@shared/lib/routing/main-stack/types/types";
 import { EmptyContent } from "@widgets/empty-content-screen/ui/empty-content-screen";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
+
+import { styles } from "./styles/styles";
 
 type UsersPrayersScreenRouteProp = RouteProp<
   UsersStackParamList,
@@ -39,23 +41,8 @@ export const UsersPrayersScreen = ({ route }: Props) => {
             icon={"search"}
           />
         }
-        renderItem={undefined}
         isSwipeable={false}
       />
     </View>
   );
 };
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    position: "relative",
-  },
-  flatListContent: {
-    flexGrow: 1,
-  },
-  addButton: {
-    position: "absolute",
-    right: 16,
-    bottom: 12,
-  },
-});

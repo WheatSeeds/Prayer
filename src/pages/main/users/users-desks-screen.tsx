@@ -36,7 +36,6 @@ export const UsersDesksScreen = () => {
       fetchMore={fetchMore}
       isLoadingMore={isLoadingMore}
       hasMore={hasMore}
-      renderItem={undefined}
       isSwipeable={false}
     />
   );

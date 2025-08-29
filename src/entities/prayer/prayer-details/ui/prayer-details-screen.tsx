@@ -1,7 +1,13 @@
 import { CreateCommentForm } from "@features/comment/create-comment/ui/create-comment-form";
 import SkeletonGrid from "@widgets/skeleton/skeleton-grid/ui/skeleton-grid";
 import React from "react";
-import { FlatList, SafeAreaView, Text } from "react-native";
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  SafeAreaView,
+  Text,
+} from "react-native";
 
 import { useGetPrayerCommentsQuery } from "../../../comments/api/api";
 import CommentBlock from "../../../comments/comment/ui/comment";
@@ -16,13 +22,11 @@ type Props = {
 };
 
 const PrayerDetailsScreen = ({ prayerId }: Props) => {
-  const {
-    data: prayerData,
-    refetch: refetchPrayer,
-    isLoading,
-  } = useGetPrayerByIdQuery(prayerId);
-  const { data: commentsData, refetch: refetchComments } =
-    useGetPrayerCommentsQuery({ prayerId, limit: 20 });
+  const { data: prayerData, isLoading } = useGetPrayerByIdQuery(prayerId);
+  const { data: commentsData } = useGetPrayerCommentsQuery({
+    prayerId,
+    limit: 20,
+  });
 
   if (!prayerData) return null;
   const comments: Comment[] = commentsData?.data ?? [];
@@ -41,7 +45,6 @@ const PrayerDetailsScreen = ({ prayerId }: Props) => {
             )}
             <PrayerActions
               prayerId={prayerId}
-              refetch={refetchPrayer}
               lastPrayerTime={
                 prayerData.lastPrayerEvent?.createdAt ??
                 new Date().toISOString()
@@ -55,7 +58,12 @@ const PrayerDetailsScreen = ({ prayerId }: Props) => {
         }
         contentContainerStyle={styles.contentContainer}
       />
-      <CreateCommentForm prayerId={prayerId} refetch={refetchComments} />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={0}
+      >
+        <CreateCommentForm prayerId={prayerId} />
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

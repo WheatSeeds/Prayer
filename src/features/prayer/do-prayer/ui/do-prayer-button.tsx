@@ -3,20 +3,15 @@ import { UIModal } from "@shared/ui/modal/ui/modal";
 import { canDoPrayer } from "@shared/utils/can-do-prayer";
 import React, { useState } from "react";
 
-import PrayerError from "../prayer-error";
+import PrayerError from "../prayer-error/prayer-error.tsx";
 import DoPrayerActionButton from "./do-prayer-action-button";
 
 type DoPrayerButtonProps = {
   prayerId: number;
-  refetch: () => void;
   lastPrayerTime: string;
 };
 
-const DoPrayerButton = ({
-  prayerId,
-  refetch,
-  lastPrayerTime,
-}: DoPrayerButtonProps) => {
+const DoPrayerButton = ({ prayerId, lastPrayerTime }: DoPrayerButtonProps) => {
   const [showWarningModal, setShowWarningModal] = useState(false);
   const [doPrayer] = useDoPrayerMutation();
   const allowedToPray = canDoPrayer(lastPrayerTime);
@@ -27,8 +22,7 @@ const DoPrayerButton = ({
       return;
     }
     try {
-      await doPrayer(prayerId);
-      refetch();
+      await doPrayer(prayerId).unwrap();
     } catch {
       setShowWarningModal(true);
     }

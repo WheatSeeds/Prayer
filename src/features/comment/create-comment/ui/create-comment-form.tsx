@@ -4,13 +4,11 @@ import { useCreateCommentForm } from "../model/use-create-comment-form";
 import { useCreateCommentSubmit } from "../model/use-create-comment-submit";
 
 type Props = {
-  refetch: () => void;
   prayerId: number;
 };
-export const CreateCommentForm = ({ refetch, prayerId }: Props) => {
-  const { control, handleSubmit, setError, formState, reset } =
-    useCreateCommentForm();
-  const onSubmit = useCreateCommentSubmit(setError, prayerId);
+export const CreateCommentForm = ({ prayerId }: Props) => {
+  const { control, handleSubmit, formState, reset } = useCreateCommentForm();
+  const onSubmit = useCreateCommentSubmit(prayerId);
 
   return (
     <InputCommentField
@@ -19,7 +17,6 @@ export const CreateCommentForm = ({ refetch, prayerId }: Props) => {
       control={control}
       onSubmit={handleSubmit(async (data) => {
         await onSubmit(data);
-        refetch();
         reset();
       })}
       isValid={formState.isValid}

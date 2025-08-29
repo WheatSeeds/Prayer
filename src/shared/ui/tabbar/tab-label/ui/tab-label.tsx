@@ -1,8 +1,7 @@
+import { COLORS } from "@shared/assets/styles/colors.ts";
+import { TYPOGRAPHY } from "@shared/assets/styles/typography.ts";
 import React from "react";
 import { Text } from "react-native";
-
-import { COLORS } from "../../../../assets/styles/colors";
-import { TYPOGRAPHY } from "../../../../assets/styles/typography";
 
 type TabLabelProps = {
   label: string;
